@@ -8,6 +8,7 @@ import glob
 import hashlib
 import json
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -854,7 +855,15 @@ def get_game_source(_args=None):
     return v if v in GAME_SOURCES else "roms"
 
 
-CARD2 = "/dev/mmcblk1p1"
+def _card2_dev():
+    """O cartão 2 é o mmcblk que não tem o sistema. No dArkOSen o sistema está no mmcblk0 e o cartão
+    2 é o mmcblk1; no ArkOS do R36S é o contrário (root=/dev/mmcblk1p2). Sem root= legível, vale o
+    do dArkOSen."""
+    m = re.search(r"root=/dev/(mmcblk\d)", read_text("/proc/cmdline", ""))
+    return "/dev/mmcblk0p1" if m and m.group(1) == "mmcblk1" else "/dev/mmcblk1p1"
+
+
+CARD2 = _card2_dev()   # BonOS36: nunca a partição de boot do cartão do sistema
 
 
 def card2_gone():

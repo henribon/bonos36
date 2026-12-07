@@ -204,7 +204,11 @@ kill_gptokeyb() {
 # "Switch to SD2 for Roms" (que também mexe no ES); aqui ele aparece em Arquivos, na busca de
 # ports e em Origem dos jogos sem nada a fazer. Mesmas opções do script do dArkOSen.
 mount_card2() {
+    # BonOS36: o cartão 2 é o mmcblk sem o sistema (no ArkOS do R36S o sistema está no mmcblk1).
+    # Como port do ArkOS, quem monta o cartão 2 é o próprio ArkOS: aqui não mexe.
+    [ "$BON_PORT" = 1 ] && return
     local dev=/dev/mmcblk1p1 fs
+    grep -q "root=/dev/mmcblk1" /proc/cmdline && dev=/dev/mmcblk0p1
     [ -b "$dev" ] || return
     mountpoint -q /roms2 && return
     fs=$(lsblk -no FSTYPE "$dev" 2>/dev/null)
