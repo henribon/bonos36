@@ -16,8 +16,12 @@
 OMNI_DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 cd "$OMNI_DIR"
 
+# BonOS36: BON_PORT=1 quando ele abre como port do ArkOS (BonOS36.sh). Aí o sistema é do ArkOS: nada
+# de instalar módulo de kernel, refazer a tela nem fechar o EmulationStation, que fica por baixo.
+BON_PORT="${BON_PORT:-0}"
+
 # Ancoragem USB de celulares Android (ancoragem/README.md)
-sudo "$OMNI_DIR/ancoragem/instalar.sh" >/dev/null 2>&1 &
+[ "$BON_PORT" = 1 ] || sudo "$OMNI_DIR/ancoragem/instalar.sh" >/dev/null 2>&1 &
 
 # Verificar se estamos em modo launcher shell (omnilaut)
 OMNILAUT="false"
@@ -260,7 +264,7 @@ RESUME=""
 CRASHES=0
 # L1 + R1 segurados ao ligar: refaz a escolha da tela (cartão num console com outra tela).
 # Só nos primeiros 3 min depois de ligar: reiniciar o launcher depois não dispara o teste.
-if [ "$(cut -d. -f1 /proc/uptime)" -lt 180 ]; then
+if [ "$BON_PORT" != 1 ] && [ "$(cut -d. -f1 /proc/uptime)" -lt 180 ]; then
     sudo python3 -B "$OMNI_DIR/omni_painel.py" --botoes
 fi
 
@@ -272,7 +276,7 @@ kill_gpu_leftovers() {
     for p in /proc/[0-9]*; do
         ls -l "$p/fd" 2>/dev/null | grep -qE -- '-> /dev/(mali0|dri/)' || continue
         c=$(tr '\0' ' ' < "$p/cmdline" 2>/dev/null)
-        case "$c" in *omni_ui.py*|*power_button*|"") continue;; esac
+        case "$c" in *omni_ui.py*|*power_button*|*emulationstation*|"") continue;; esac   # o ES é o dono da tela no ArkOS
         pids="$pids ${p#/proc/}"
     done
     [ -n "$pids" ] || return 0
@@ -292,7 +296,7 @@ while true; do
     sudo rm -f /tmp/omni36os-next 2>/dev/null || rm -f /tmp/omni36os-next 2>/dev/null
 
     # Iniciar o launcher (UI principal)
-    sudo OMNI_HUB="boot" OMNI_RESUME="$RESUME" SDL_GAMECONTROLLERCONFIG_FILE=/opt/inttools/gamecontrollerdb.txt \
+    sudo OMNI_HUB="boot" OMNI_RESUME="$RESUME" BON_PORT="$BON_PORT" SDL_GAMECONTROLLERCONFIG_FILE=/opt/inttools/gamecontrollerdb.txt \
         python3 omni_ui.py > "$UI_LOG" 2>&1
     rc=$?
 
@@ -305,6 +309,10 @@ while true; do
         # versão recém-atualizada caindo: sai para o omni36os-start contar e, se for o caso, voltar
         # à anterior
         if [ -f /var/lib/omni36os-update/pending ] && [ "$CRASHES" -ge 3 ]; then
+            exit 1
+        fi
+        # port do ArkOS: 3 quedas seguidas devolvem o console ao EmulationStation (sem laço preso)
+        if [ "$BON_PORT" = 1 ] && [ "$CRASHES" -ge 3 ]; then
             exit 1
         fi
         RESUME=""

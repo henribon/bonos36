@@ -1,8 +1,21 @@
-"""Cores dos temas escuro e claro (compartilhadas com as janelas do omni_dialog)."""
+"""Cores dos temas escuro e claro (compartilhadas com as janelas do omni_dialog).
+
+BonOS36: as cores do Bonbloop. Fundo quase preto, texto lilás, cinza-lavanda para o
+secundário e o lilás cheio como destaque (o item escolhido fica invertido: fundo lilás,
+texto escuro), igual à tela do pedal.
+"""
+
+# Paleta do Bonbloop (web/editor e tela do firmware)
+BON = {
+    "bg": "09090c", "panel": "111117", "panel2": "16161f", "line": "21222f",
+    "fg": "ececf6", "lilac": "d9daf4", "muted": "9a9bc4", "dim": "5b5c86",
+    "peri": "6667ab", "peri2": "9c9dd8", "green": "3ba488", "violet": "8b5cf6", "red": "ff4d5e",
+}
 
 THEMES = {
-    "escuro": {"BG_TOP": "0b1024", "BG_BOT": "140f30", "TEXT": "f4f6ff", "MUTED": "b8bedb", "FAINT": "8189b0",
-               "INK": "ffffff", "MODAL_A": "1b1f42", "MODAL_B": "15183a", "TOAST": "1f2450", "BLOB": 22},
-    "claro": {"BG_TOP": "eef1fb", "BG_BOT": "e3e2f6", "TEXT": "151a3a", "MUTED": "3f4668", "FAINT": "676e90",
-              "INK": "1c2260", "MODAL_A": "ffffff", "MODAL_B": "f3f3fc", "TOAST": "ffffff", "BLOB": 30},
+    "escuro": {"BG_TOP": BON["bg"], "BG_BOT": BON["bg"], "TEXT": BON["fg"], "MUTED": BON["muted"],
+               "FAINT": BON["dim"], "INK": BON["lilac"], "MODAL_A": BON["panel"], "MODAL_B": BON["panel"],
+               "TOAST": BON["panel2"], "BLOB": 0},
+    "claro": {"BG_TOP": "ececf6", "BG_BOT": "ececf6", "TEXT": "09090c", "MUTED": "3a3b5e", "FAINT": "6667ab",
+              "INK": "09090c", "MODAL_A": "ffffff", "MODAL_B": "ffffff", "TOAST": "ffffff", "BLOB": 0},
 }

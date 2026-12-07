@@ -54,7 +54,9 @@ if os.environ.get("OMNI_PREVIEW_LANG") in ("pt-BR", "en"):
 # sobre o fundo escuro, azul-marinho sobre o claro. ON_TEXT é o texto em cima da
 # cor de destaque (item escolhido), branco nos dois temas.
 from omni_theme import THEMES  # noqa: E402
-ON_TEXT = (255, 255, 255, 255)
+ON_TEXT = (9, 9, 12, 255)    # BonOS36: texto sobre o destaque lilás (invertido, como no Bonbloop)
+ACCENT = (hexc("d9daf4"), hexc("d9daf4"))   # destaque: lilás chapado, sem degradê
+PIXEL = gfx.PIXEL
 THEME = "escuro"
 
 
@@ -87,44 +89,44 @@ def saved_theme():
 
 
 apply_theme(saved_theme())
-LEVEL = {"ok": hexc("34d399"), "aviso": hexc("fbbf24"), "problema": hexc("f87171"), "info": hexc("60a5fa"),
-         "dica": hexc("c084fc")}   # dica: mini explicação do item escolhido
+LEVEL = {"ok": hexc("3ba488"), "aviso": hexc("e8c66a"), "problema": hexc("ff4d5e"), "info": hexc("9c9dd8"),
+         "dica": hexc("8b5cf6")}   # paleta do Bonbloop   # dica: mini explicação do item escolhido
 LEVEL_ICON = {"ok": "check", "aviso": "alert-triangle", "problema": "x", "info": "info-circle", "dica": "bulb"}
 
 CARDS = [
     # id, título, ícone, cor 1, cor 2 (3 x 3: Ports no centro, a abertura entrega o destaque nele)
-    ("tela", omni_i18n._("card_tela"), "device-tv", "fbbf24", "f97316"),
-    ("rede", omni_i18n._("card_rede"), "wifi", "38bdf8", "0ea5e9"),
-    ("controles", omni_i18n._("card_controles"), "keyboard", "818cf8", "4f46e5"),
-    ("desempenho", omni_i18n._("card_desempenho"), "gauge", "fb7185", "e11d48"),
-    ("ports", omni_i18n._("card_ports"), "device-gamepad-2", "c084fc", "7c3aed"),     # abre a biblioteca
-    ("apps", omni_i18n._("card_apps"), "apps", "f472b6", "db2777"),
-    ("cartoes", omni_i18n._("card_cartoes"), "device-sd-card", "2dd4bf", "0284c7"),
-    ("ferramentas", omni_i18n._("card_ferramentas"), "adjustments", "94a3b8", "475569"),
-    ("geral", omni_i18n._("card_geral"), "settings", "60a5fa", "a78bfa"),
+    ("tela", omni_i18n._("card_tela"), "device-tv", "3ba488", "3ba488"),
+    ("rede", omni_i18n._("card_rede"), "wifi", "9c9dd8", "9c9dd8"),
+    ("controles", omni_i18n._("card_controles"), "keyboard", "8b5cf6", "8b5cf6"),
+    ("desempenho", omni_i18n._("card_desempenho"), "gauge", "ff4d5e", "ff4d5e"),
+    ("ports", omni_i18n._("card_ports"), "device-gamepad-2", "d9daf4", "d9daf4"),     # abre a biblioteca
+    ("apps", omni_i18n._("card_apps"), "apps", "3ba488", "3ba488"),
+    ("cartoes", omni_i18n._("card_cartoes"), "device-sd-card", "9c9dd8", "9c9dd8"),
+    ("ferramentas", omni_i18n._("card_ferramentas"), "adjustments", "6667ab", "6667ab"),
+    ("geral", omni_i18n._("card_geral"), "settings", "8b5cf6", "8b5cf6"),
 ]
 PORTS_AT = next(i for i, c in enumerate(CARDS) if c[0] == "ports")
 COLS = 3
 # Páginas abertas de dentro de outro card: B volta para o card de origem e os
 # alertas delas aparecem no ponto do card de origem.
 TWO_COLS = set()      # cartões sem painel de diagnóstico: as ações vêm em duas colunas (hoje nenhum)
-SUBPAGES = {            "calibracao": (omni_i18n._("sub_calibracao"), "battery-2", "a3e635", "16a34a", "tela"),
-            "usbrede": (omni_i18n._("sub_usbrede"), "network", "38bdf8", "4f46e5", "rede"),
-            "seguranca": (omni_i18n._("sub_seguranca"), "lock", "60a5fa", "a78bfa", "geral"),
-            "backup": (omni_i18n._("sub_backup"), "device-floppy", "60a5fa", "a78bfa", "geral"),
-            "checkup": (omni_i18n._("sub_checkup"), "stethoscope", "22d3ee", "3b82f6", "geral"),
-            "sobre": (omni_i18n._("sub_sobre"), "help-circle", "60a5fa", "a78bfa", "geral"),
-            "atalhos": (omni_i18n._("sub_atalhos"), "keyboard", "818cf8", "4f46e5", "controles"),
-            "gfn": (omni_i18n._("sub_gfn"), "device-tv", "84cc16", "15803d", "apps"),
-            "moonlight": (omni_i18n._("sub_moonlight"), "device-tv", "818cf8", "4338ca", "apps"),
-            "testar": (omni_i18n._("sub_testar"), "player-play", "34d399", "059669", "ferramentas")}
+SUBPAGES = {            "calibracao": (omni_i18n._("sub_calibracao"), "battery-2", "8b5cf6", "8b5cf6", "tela"),
+            "usbrede": (omni_i18n._("sub_usbrede"), "network", "6667ab", "6667ab", "rede"),
+            "seguranca": (omni_i18n._("sub_seguranca"), "lock", "3ba488", "3ba488", "geral"),
+            "backup": (omni_i18n._("sub_backup"), "device-floppy", "9c9dd8", "9c9dd8", "geral"),
+            "checkup": (omni_i18n._("sub_checkup"), "stethoscope", "8b5cf6", "8b5cf6", "geral"),
+            "sobre": (omni_i18n._("sub_sobre"), "help-circle", "6667ab", "6667ab", "geral"),
+            "atalhos": (omni_i18n._("sub_atalhos"), "keyboard", "3ba488", "3ba488", "controles"),
+            "gfn": (omni_i18n._("sub_gfn"), "device-tv", "9c9dd8", "9c9dd8", "apps"),
+            "moonlight": (omni_i18n._("sub_moonlight"), "device-tv", "8b5cf6", "8b5cf6", "apps"),
+            "testar": (omni_i18n._("sub_testar"), "player-play", "6667ab", "6667ab", "ferramentas")}
 PARENT = {cid: v[4] for cid, v in SUBPAGES.items()}
 SOURCE_NAMES = {"roms": "ROMS", "roms2": "ROMS2", "ambos": omni_i18n._("source_both_cards")}
 ZRAM_SIZES = [0, 256, 512, 768]   # MB do zram (Desempenho); 0 = desligado, o padrão
 LIVE = {"usbrede": 3.0, "calibracao": 10.0, "rede": 5.0}   # subpáginas com estado que muda sozinho: relê a cada N s
 
 
-LIB_CARD = ("jogos", omni_i18n._("ui_games"), "device-gamepad-2", "c084fc", "7c3aed")   # cor da biblioteca (tela inicial)
+LIB_CARD = ("jogos", omni_i18n._("ui_games"), "device-gamepad-2", "d9daf4", "d9daf4")   # cor da biblioteca (tela inicial)
 
 
 def card_info(cid):
@@ -137,6 +139,7 @@ def card_info(cid):
 FPS_ACTIVE, FPS_IDLE, IDLE_AFTER = 30, 10, 4.0   # quadros/s; segundos sem botão até ficar parado
 LIB_POS = "/tmp/omni36os-biblioteca.json"
 HUB = os.environ.get("OMNI_HUB", "")         # boot: shell do sistema; jogo: por cima de um jogo (botão de power)
+PORT_MODE = os.environ.get("BON_PORT") == "1"   # BonOS36 aberto como port do ArkOS (o ES fica por baixo)
 POWER_SHM = "/dev/shm/omni36os-power"          # mesma pasta do power_button.py (lá está o porquê)
 POWER_PRESS = f"{POWER_SHM}/press"               # menu na tela: o pid deste Omni36OS
 POWER_PENDING = f"{POWER_SHM}/pending"
@@ -225,6 +228,15 @@ FAKE_GAMES = [
         {"path": FAKE_CARD + "/McpeLauncher.sh", "name": "Minecraft", "size": 300000000},
         {"path": "/roms2/ports/Half-Life.sh", "name": "Half-Life", "size": 400000000},
         {"path": "/roms2/ports/Hollow Knight.sh", "name": "Hollow Knight", "size": 900000000}]},
+    # BonOS36: emuladores ao lado dos ports (simulador)
+    {"name": "snes", "full": "Super Nintendo", "path": "/roms/snes", "n_unknown": 0, "unknown": [], "games": [
+        {"path": "/roms/snes/Super Metroid.sfc", "name": "Super Metroid", "size": 3145728, "fav": 1,
+         "desc": "Samus volta ao planeta Zebes para recuperar o filhote de Metroid."},
+        {"path": "/roms/snes/Chrono Trigger.sfc", "name": "Chrono Trigger", "size": 4194304},
+        {"path": "/roms/snes/Donkey Kong Country.sfc", "name": "Donkey Kong Country", "size": 4194304}]},
+    {"name": "gba", "full": "Game Boy Advance", "path": "/roms/gba", "n_unknown": 0, "unknown": [], "games": [
+        {"path": "/roms/gba/Metroid Fusion.gba", "name": "Metroid Fusion", "size": 8388608},
+        {"path": "/roms/gba/Advance Wars.gba", "name": "Advance Wars", "size": 8388608}]},
 ]
 
 FAKE_PORTS = [{"dir": "/roms2/ports", "label": "/roms2/ports (cartão de jogos)", "es": True,
@@ -429,34 +441,34 @@ class Data:
             if getattr(self, "music", None) is not None:
                 self.MUSIC_OPTIONS = self.music_options()
             global LIB_CARD
-            LIB_CARD = ("jogos", omni_i18n._("ui_games"), "device-gamepad-2", "c084fc", "7c3aed")
+            LIB_CARD = ("jogos", omni_i18n._("ui_games"), "device-gamepad-2", "d9daf4", "d9daf4")
             omni_logs.NAMES.update({func: omni_i18n._(key) for func, key in omni_logs.NAME_KEYS.items()})
             omni_checks.ACTIONS.update({name: (omni_i18n._(key), fn)
                                         for name, (key, fn) in omni_checks.ACTION_KEYS.items()})
             # Recarrega os cartões e subpáginas com o novo idioma
             global CARDS, SUBPAGES
             CARDS = [
-                ("tela", omni_i18n._("card_tela"), "device-tv", "fbbf24", "f97316"),
-                ("rede", omni_i18n._("card_rede"), "wifi", "38bdf8", "0ea5e9"),
-                ("controles", omni_i18n._("card_controles"), "keyboard", "818cf8", "4f46e5"),
-                ("desempenho", omni_i18n._("card_desempenho"), "gauge", "fb7185", "e11d48"),
-                ("ports", omni_i18n._("card_ports"), "device-gamepad-2", "c084fc", "7c3aed"),
-                ("apps", omni_i18n._("card_apps"), "apps", "f472b6", "db2777"),
-                ("cartoes", omni_i18n._("card_cartoes"), "device-sd-card", "2dd4bf", "0284c7"),
-                ("ferramentas", omni_i18n._("card_ferramentas"), "adjustments", "94a3b8", "475569"),
-                ("geral", omni_i18n._("card_geral"), "settings", "60a5fa", "a78bfa"),
+                ("tela", omni_i18n._("card_tela"), "device-tv", "3ba488", "3ba488"),
+                ("rede", omni_i18n._("card_rede"), "wifi", "9c9dd8", "9c9dd8"),
+                ("controles", omni_i18n._("card_controles"), "keyboard", "8b5cf6", "8b5cf6"),
+                ("desempenho", omni_i18n._("card_desempenho"), "gauge", "ff4d5e", "ff4d5e"),
+                ("ports", omni_i18n._("card_ports"), "device-gamepad-2", "d9daf4", "d9daf4"),
+                ("apps", omni_i18n._("card_apps"), "apps", "3ba488", "3ba488"),
+                ("cartoes", omni_i18n._("card_cartoes"), "device-sd-card", "9c9dd8", "9c9dd8"),
+                ("ferramentas", omni_i18n._("card_ferramentas"), "adjustments", "6667ab", "6667ab"),
+                ("geral", omni_i18n._("card_geral"), "settings", "8b5cf6", "8b5cf6"),
             ]
             SUBPAGES = {
-                "calibracao": (omni_i18n._("sub_calibracao"), "battery-2", "a3e635", "16a34a", "tela"),
-                "usbrede": (omni_i18n._("sub_usbrede"), "network", "38bdf8", "4f46e5", "rede"),
-                "seguranca": (omni_i18n._("sub_seguranca"), "lock", "60a5fa", "a78bfa", "geral"),
-                "backup": (omni_i18n._("sub_backup"), "device-floppy", "60a5fa", "a78bfa", "geral"),
-                "checkup": (omni_i18n._("sub_checkup"), "stethoscope", "22d3ee", "3b82f6", "geral"),
-                "sobre": (omni_i18n._("sub_sobre"), "help-circle", "60a5fa", "a78bfa", "geral"),
-                "atalhos": (omni_i18n._("sub_atalhos"), "keyboard", "818cf8", "4f46e5", "controles"),
-                "gfn": (omni_i18n._("sub_gfn"), "device-tv", "84cc16", "15803d", "apps"),
-                "moonlight": (omni_i18n._("sub_moonlight"), "device-tv", "818cf8", "4338ca", "apps"),
-                "testar": (omni_i18n._("sub_testar"), "player-play", "34d399", "059669", "ferramentas")
+                "calibracao": (omni_i18n._("sub_calibracao"), "battery-2", "3ba488", "3ba488", "tela"),
+                "usbrede": (omni_i18n._("sub_usbrede"), "network", "9c9dd8", "9c9dd8", "rede"),
+                "seguranca": (omni_i18n._("sub_seguranca"), "lock", "8b5cf6", "8b5cf6", "geral"),
+                "backup": (omni_i18n._("sub_backup"), "device-floppy", "6667ab", "6667ab", "geral"),
+                "checkup": (omni_i18n._("sub_checkup"), "stethoscope", "3ba488", "3ba488", "geral"),
+                "sobre": (omni_i18n._("sub_sobre"), "help-circle", "9c9dd8", "9c9dd8", "geral"),
+                "atalhos": (omni_i18n._("sub_atalhos"), "keyboard", "8b5cf6", "8b5cf6", "controles"),
+                "gfn": (omni_i18n._("sub_gfn"), "device-tv", "6667ab", "6667ab", "apps"),
+                "moonlight": (omni_i18n._("sub_moonlight"), "device-tv", "3ba488", "3ba488", "apps"),
+                "testar": (omni_i18n._("sub_testar"), "player-play", "9c9dd8", "9c9dd8", "ferramentas")
             }
             return "ok"
         if what == "tema":
@@ -782,7 +794,7 @@ class App:
         self.sel = PORTS_AT           # a abertura entrega o destaque no Ports (centro)
         self.sel_x, self.sel_y = 0.0, 0.0
         self.deliver = None           # instante em que o menu apareceu (animação de entrega)
-        self.accent = [hexc(CARDS[PORTS_AT][3]), hexc(CARDS[PORTS_AT][4])]
+        self.accent = list(ACCENT)
         self.page = None              # id do cartão aberto
         self.vol, self.vol_at = None, 0.0   # volume da pílula: lido no início e após os botões de volume
         self.last_page = None         # a página que está saindo (na transição)
@@ -976,7 +988,7 @@ class App:
     def save_shot(self):
         """Grava a tela de agora em <cartão 1>/imagens (PNG, com data e hora no nome)."""
         folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "imagens", "capturas") if FAKE else SHOT_DIR
-        name = time.strftime("Omni36OS %Y-%m-%d %H-%M-%S.png")
+        name = time.strftime("BonOS36 %Y-%m-%d %H-%M-%S.png")
         try:
             os.makedirs(folder, exist_ok=True)
             path = os.path.join(folder, name)
@@ -1491,7 +1503,7 @@ class App:
         if cid == "sobre":
             return [A(omni_i18n._("ui_manual_title"), "book", lambda: self.read(omni_i18n._("ui_manual_title"), "book", omni_help.manual(D.get("at_combos")))),
                     A(omni_i18n._("ui_cautions_title"), "alert-triangle", lambda: self.read(omni_i18n._("ui_cautions_title"), "alert-triangle", omni_help.cuidados_text())),
-                    A(omni_i18n._("ui_news_title"), "tag", lambda: self.read(f"{omni_i18n._('ui_news_title')} · Omni36OS {omni_version()}", "tag",
+                    A(omni_i18n._("ui_news_title"), "tag", lambda: self.read(f"{omni_i18n._('ui_news_title')} · BonOS36 {omni_version()}", "tag",
                                                           omni_help.novidades_text())),
                     A(omni_i18n._("ui_credits_title"), "users", self.open_credits)]
         return [recheck]
@@ -1516,7 +1528,7 @@ class App:
                                       self._sys_done, busy=omni_i18n._("ui_update_downloading"))
         news = r.get("novidades") or []
         first = news[0][2][0] if news and news[0][2] else ""
-        self.modal = {"title": f"Omni36OS {r['nova']}", "icon": "refresh", "sel": 2,
+        self.modal = {"title": f"BonOS36 {r['nova']}", "icon": "refresh", "sel": 2,
                       "buttons": [omni_i18n._("ui_update_button"), omni_i18n._("ui_news_button"), omni_i18n._("ui_not_now")],
                       "text": omni_i18n._("ui_update_offer_text").format(current=r['atual'], first=(f"{first}\n" if first else "")),
                       "fns": [install,
@@ -3342,52 +3354,67 @@ class App:
     # --- biblioteca (tela inicial) ---
 
     def lib_lists(self):
-        """[(título, ícone, [(sistema, jogo)])]: uma lista só, com todos os ports em ordem de nome."""
-        pairs = [(s, g) for s in self.games() for g in s["games"]]
-        pairs.sort(key=lambda p: (not p[1].get("fav"), p[1]["name"].lower()))   # favoritos primeiro
-        return [("Ports", "device-gamepad-2", pairs)] if pairs else []
+        """[(título, ícone, [(sistema, jogo)])]: uma lista por sistema (BonOS36: ports e todos os
+        emuladores do es_systems.cfg). Ports primeiro, depois os sistemas em ordem de nome; em cada
+        lista os favoritos vêm primeiro. Montada uma vez por índice: o R36S não reordena milhares de
+        ROMs a cada quadro."""
+        idx = self.games()
+        hit = getattr(self, "_lib_cache", None)
+        if hit and hit[0] is idx:
+            return hit[1]
+        out = []
+        for s in sorted(idx, key=lambda s: (s["name"] != "ports", s["full"].lower())):
+            pairs = [(s, g) for g in s["games"]]
+            if not pairs:
+                continue
+            pairs.sort(key=lambda p: (not p[1].get("fav"), p[1]["name"].lower()))   # favoritos primeiro
+            out.append((s["full"], "device-gamepad-2", pairs))
+        self._lib_cache = (idx, out)
+        return out
+
+    def lib_current(self, lists):
+        """(título, ícone, jogos) do sistema escolhido, com os índices dentro dos limites."""
+        lb = self.lib
+        lb["sys"] = max(0, min(lb.get("sys", 0), len(lists) - 1))
+        title, icon, games = lists[lb["sys"]]
+        lb["game"] = max(0, min(lb.get("game", 0), len(games) - 1))
+        return title, icon, games
 
     def select_last_played(self):
-        """Ao abrir Ports, o destaque fica no último port jogado (o de "Última vez" mais nova)."""
+        """Ao abrir Jogos, o destaque fica no último jogo aberto (ou no de "Última vez" mais nova),
+        já no sistema dele."""
         lists = self.lib_lists()
         if not lists:
             return
-        games = lists[0][2]
         try:
             with open(omni_games.LAST) as f:
                 path = f.read().strip()
         except (OSError, NameError):     # simulador: sem omni_games
             path = ""
-        best = next((i for i, (_s, g) in enumerate(games) if path and g["path"] == path), None)
+        flat = [(si, gi, g) for si, (_t, _i, games) in enumerate(lists) for gi, (_s, g) in enumerate(games)]
+        best = next(((si, gi) for si, gi, g in flat if path and g["path"] == path), None)
         if best is None:                  # sem registro próprio: a "Última vez" do ES
-            best = max(range(len(games)), key=lambda i: games[i][1].get("last") or "", default=None)
-            if best is not None and not games[best][1].get("last"):
-                best = None
+            si, gi, g = max(flat, key=lambda t: t[2].get("last") or "", default=(0, 0, {}))
+            best = (si, gi) if g.get("last") else None
         if best is not None:
-            self.lib.update(sys=0, game=best, top=0.0)
+            self.lib.update(sys=best[0], game=best[1], top=0.0)
 
     def library_input(self, cmd):
         lists, lb = self.lib_lists(), self.lib
-        if cmd == "back":                 # B: de volta aos cards, com Ports escolhido
+        if cmd == "back":                 # B: de volta aos cards, com Jogos escolhido
             self.view = "menu"
-            self.sel = 0
+            self.sel = PORTS_AT
             return
         if not lists:
             return
-        lb["sys"] = 0
-        games = lists[0][2]
+        _title, _icon, games = self.lib_current(lists)
         if cmd in ("up", "down"):
             lb["game"] = (lb["game"] + (1 if cmd == "down" else -1)) % len(games)
         elif cmd in ("left", "right"):     # página de 10 (para nas pontas)
             lb["game"] = max(0, min(len(games) - 1, lb["game"] + (10 if cmd == "right" else -10)))
-        elif cmd in ("l1", "r1"):
-            first = lambda i: (games[i][1]["name"][:1] or " ").upper()
-            k, cur = lb["game"], first(lb["game"])
-            if cmd == "r1":
-                lb["game"] = next((i for i in range(k, len(games)) if first(i) != cur), len(games) - 1)
-            else:
-                prev = [i for i in range(k) if first(i) != cur]
-                lb["game"] = next((i for i in range(len(games)) if prev and first(i) == first(prev[-1])), 0)
+        elif cmd in ("l1", "r1"):          # BonOS36: L1/R1 trocam de sistema (dá a volta)
+            lb["sys"] = (lb["sys"] + (1 if cmd == "r1" else -1)) % len(lists)
+            lb["game"], lb["top"] = 0, 0.0
         elif cmd == "ok":            # a lista já mostra capa e descrição: A abre o jogo direto
             s, g = games[min(lb["game"], len(games) - 1)]
             self.play(s, g)
@@ -3422,15 +3449,18 @@ class App:
                    W / 2, 232, MUTED, "c")
             self.draw_footer([("B", omni_i18n._("ui_hint_back"), TEXT)])
             return
-        title, icon, games = lists[0]
-        lb["sys"] = 0
-        lb["game"] = min(lb["game"], len(games) - 1)
+        title, icon, games = self.lib_current(lists)
         rh, bot_y = 30, H - 44
         # jogos (esquerda)
         gx, gw = 16, 250
-        g.text("Bold", 20, title, gx + 4, 58, TEXT)
-        g.text("Regular", 12, omni_i18n._("ui_library_game_count").format(count=len(games)), gx + 6 + g.measure("Bold", 20, title)[0] + 10, 66, MUTED)
-        ly, lh = 92, bot_y - 92
+        head = title.upper() if PIXEL else title
+        while g.measure("Bold", 20, head)[0] > gw - 70 and len(head) > 4:
+            head = head.rstrip("…")[:-1].rstrip() + "…"
+        g.text("Bold", 20, head, gx + 4, 58, TEXT)
+        if len(lists) > 1:                # BonOS36: qual sistema é este (L1/R1 trocam)
+            g.text("Regular", 13, f"{lb['sys'] + 1}/{len(lists)}", gx + gw - 4, 62, hexc("6667ab"), "r")
+        g.text("Regular", 12, omni_i18n._("ui_library_game_count").format(count=len(games)), gx + 6, 80, MUTED)
+        ly, lh = 100, bot_y - 100
         g.rrect(gx, ly - 6, gw, lh + 6, 18, alpha(GLASS, 14 * fade))
         vis = int(lh // rh)
         want = max(0, min(lb["game"] - vis // 2, len(games) - vis))
@@ -3462,7 +3492,13 @@ class App:
             g.rrect(gx + gw - 5, by, 3, bh, 2, alpha(a1, 220))
         # ficha do jogo (direita): capa e dados da Steam + o que o console sabe
         s, game = games[lb["game"]]
-        info = self.meta(game["name"], game.get("path", ""))
+        port = s["name"] == "ports"
+        if port:
+            info = self.meta(game["name"], game.get("path", ""))
+        else:                             # ROM de emulador: capa e descrição só do gamelist do ES
+            info = {"capa": game.get("cover") if game.get("cover") and os.path.exists(game["cover"]) else None,
+                    "descricao": game.get("desc") or omni_i18n._("bon_rom_no_desc").format(system=s["full"]),
+                    "estudio": s["full"]}
         px, py, pw, ph = gx + gw + 14, 50, W - (gx + gw + 14) - 16, bot_y - 50
         g.rrect(px, py, pw, ph, 18, alpha(GLASS, 14 * fade))
         cw_, ch_ = pw - 24, round((pw - 24) * 215 / 460)
@@ -3470,7 +3506,7 @@ class App:
         g.rrect(px + 12, py + 12, cw_, ch_, 12, ink(12))
         if not (cover and g.picture(cover, px + 12, py + 12, cw_, ch_, 255 * fade)):
             g.icon("device-gamepad-2", px + 12 + cw_ / 2 - 24, py + 12 + ch_ / 2 - 30, 48, FAINT)
-            if self.searching(game["name"]) and ((info or {}).get("descricao") or game.get("desc")):
+            if port and self.searching(game["name"]) and ((info or {}).get("descricao") or game.get("desc")):
                 g.text("Regular", 11, omni_i18n._("ui_card_search_image"), px + 12 + cw_ / 2, py + 12 + ch_ / 2 + 30, MUTED, "c")
         y = py + ch_ + 22
         name = (info or {}).get("nome") or game["name"]
@@ -3513,7 +3549,7 @@ class App:
                 ln = " · ".join(local)
             g.text("Medium", 11, ln, px + 14, py + ph - 24, FAINT)
         self.draw_footer([("A", omni_i18n._("ui_hint_play_game"), TEXT), ("LR", omni_i18n._("ui_hint_page"), MUTED),
-                          ("L1 / R1", omni_i18n._("ui_hint_letter_page"), MUTED),
+                          ("L1 / R1", omni_i18n._("bon_hint_system"), MUTED),
                           ("B", omni_i18n._("ui_back"), MUTED)])
 
     def power_menu(self, button=False):
@@ -3529,6 +3565,8 @@ class App:
                     {"name": omni_i18n._("ui_power_type_text"), "icon": "keyboard", "do": "digitar"},
                     {"name": omni_i18n._("ui_power_screenshot"), "icon": "device-tv", "do": "shot"},
                     {"name": omni_i18n._("ui_power_close_game"), "icon": "x", "do": "close"}] + rows
+        if PORT_MODE and HUB != "jogo":   # port do ArkOS: sair devolve o console ao EmulationStation
+            rows = [{"name": omni_i18n._("bon_exit_es"), "icon": "arrow-back-up", "do": "es"}] + rows
         if button:
             rows = [{"name": omni_i18n._("ui_power_cancel"), "icon": "x", "do": "cancel"}] + rows
 
@@ -3548,6 +3586,12 @@ class App:
             if r["do"] == "cancel":
                 return back()
             done()
+            if r["do"] == "es":           # sem pedido ao launch-direct.sh: ele termina e o ES volta
+                if FAKE:
+                    self.toast = (omni_i18n._("bon_exit_es"), "ok", self.t + 3)
+                else:
+                    self.running = False
+                return
             if r["do"] in ("hud", "cap", "shot", "close", "mouse"):
                 return self.game_action(r["do"])
             if r["do"] == "digitar":
@@ -4409,8 +4453,11 @@ class App:
         if self.page is None and self.view == "lib":
             self.library_input(cmd)
             return
-        if cmd in ("start", "select"):
-            return                        # sem atalhos: Ports é o primeiro card; Energia é o botão de power
+        if cmd == "start":                # BonOS36: START abre o menu (no ArkOS o power não chega aqui)
+            self.power_menu()
+            return
+        if cmd == "select":
+            return
         if self.page is None and cmd == "back":
             return                        # tela inicial: B não sai do sistema
         if self.page is None:
@@ -4606,6 +4653,8 @@ class App:
     def draw_bg(self, dt):
         g = self.g
         g.vgradient(BG_TOP, BG_BOT)
+        if PIXEL:                 # BonOS36: fundo chapado, como a tela do Bonbloop
+            return
         a1, a2 = self.accent
         t = self.t
         g.blob(120 + math.sin(t * 0.35) * 60, 90 + math.cos(t * 0.27) * 40, 300, alpha(a1, 46))
@@ -4614,10 +4663,42 @@ class App:
 
     def draw_header(self):
         g = self.g
+        if PIXEL:
+            return self.draw_header_px()
         # marca
         g.image("logo-64", 22, 18, 30, smooth=True)
         g.text("Bold", 20, "Omni36OS", 62, 18, TEXT)
         self.draw_status()
+
+    # --- BonOS36: estilo Bonbloop ---
+
+    def section_name(self):
+        """O nome da tela na caixa invertida da barra de cima (como o SYNTH do Bonbloop)."""
+        if self.page:
+            return card_info(self.page)[1]
+        if self.view == "lib":
+            return omni_i18n._("ui_games")
+        return omni_i18n._("bon_home")
+
+    def draw_header_px(self):
+        """Barra de cima do Bonbloop: quadrado, marca, a caixa invertida com o nome da tela,
+        o estado à direita e uma linha fina lilás embaixo."""
+        g = self.g
+        g.rrect(16, 14, 16, 16, 0, hexc("d9daf4"), feather=0)
+        x = 42 + g.text("Bold", 20, "BonOS36", 42, 12, TEXT)
+        sec = self.section_name().upper()
+        sw = g.measure("Regular", 13, sec)[0] + 16
+        g.rrect(x + 12, 10, sw, 26, 0, alpha(TEXT, 235), feather=0)
+        g.text("Regular", 13, sec, x + 12 + sw / 2, 23, ON_TEXT, "c", "m")
+        self.draw_status()
+        g.rrect(0, 45, W, 1, 0, alpha(hexc("d9daf4"), 200), feather=0)
+
+    def draw_dots(self, y):
+        """A fileira de pontos do Bonbloop, acima do rodapé."""
+        g = self.g
+        g.sprite(("dots", THEME), W, 2, 0,
+                 lambda ox, oy: [g.rrect(ox + 12 + k * 24, oy, 2, 2, 0, alpha(FAINT, 200), feather=0)
+                                 for k in range((W - 12) // 24 + 1)], 0, y)
 
     def draw_status(self):
         """Pílula de estado (Wi-Fi, volume, bateria, temperatura e hora), no canto de cima."""
@@ -4643,7 +4724,9 @@ class App:
         if ancora:
             w += 26
         x = W - 22 - w
-        g.rrect(x, 16, w, 34, 17, GLASS_HI)
+        dy = -10 if PIXEL else 0         # BonOS36: na barra de cima, sem a pílula
+        if not PIXEL:
+            g.rrect(x, 16, w, 34, 17, GLASS_HI)
         cx = x + 14
         if not s["wifi"]:                 # sem adaptador (ou rádio desligado): riscado
             wico, wc = "wifi-off", FAINT
@@ -4652,31 +4735,37 @@ class App:
         else:                             # conectado: as ondas mostram a força do sinal
             sig = s.get("sinal", 100)
             wico, wc = ("wifi-1" if sig < 35 else "wifi-2" if sig < 65 else "wifi"), TEXT
-        g.icon(wico, cx, 24, 18, wc)
+        g.icon(wico, cx, 24 + dy, 18, wc)
         cx += 26
         if ancora:                        # internet pela ancoragem USB do celular
-            g.icon("anchor", cx, 24, 18, TEXT)
+            g.icon("anchor", cx, 24 + dy, 18, TEXT)
             cx += 26
         if vtxt:                                  # volume do som
             vc = TEXT if vol else FAINT
-            g.icon("volume", cx, 24, 18, vc)
-            cx += 24 + g.text("SemiBold", 13, vtxt, cx + 22, 33, vc, "l", "m") + 12
+            g.icon("volume", cx, 24 + dy, 18, vc)
+            cx += 24 + g.text("SemiBold", 13, vtxt, cx + 22, 33 + dy, vc, "l", "m") + 12
         batc = LEVEL["problema"] if s["bat"] < 20 and not s["carregando"] else TEXT
-        g.icon("battery-charging" if s["carregando"] else "battery-2", cx, 24, 18, batc)
-        cx += 22 + g.text("SemiBold", 13, bat, cx + 22, 33, batc, "l", "m") + 10
+        g.icon("battery-charging" if s["carregando"] else "battery-2", cx, 24 + dy, 18, batc)
+        cx += 22 + g.text("SemiBold", 13, bat, cx + 22, 33 + dy, batc, "l", "m") + 10
         tc = LEVEL["problema"] if s["temp"] > 75 else TEXT
-        g.icon("temperature", cx, 24, 18, tc)
-        cx += 20 + g.text("SemiBold", 13, temp, cx + 20, 33, tc, "l", "m") + 12
-        g.text("SemiBold", 13, hora, cx, 33, TEXT, "l", "m")
+        g.icon("temperature", cx, 24 + dy, 18, tc)
+        cx += 20 + g.text("SemiBold", 13, temp, cx + 20, 33 + dy, tc, "l", "m") + 12
+        g.text("SemiBold", 13, hora, cx, 33 + dy, TEXT, "l", "m")
 
     def btn_glyph(self, x, y, letter, c):
         g = self.g
+        if PIXEL:                 # BonOS36: tecla quadrada e invertida
+            g.rrect(x, y, 20, 20, 0, c, feather=0)
+            g.text("Bold", 10, letter, x + 10, y + 10, BG_TOP, "c", "m")
+            return
         g.circle(x + 10, y + 10, 10, c)
         g.text("Bold", 11, letter, x + 10, y + 10.5, BG_TOP, "c", "m")
 
     def draw_footer(self, hints):
         hints = self.localize_hints(hints)
         g = self.g
+        if PIXEL:
+            self.draw_dots(H - 42)
         x = 22
         for letter, label, c in hints:
             if letter in ("A", "B"):
@@ -4739,6 +4828,8 @@ class App:
     def draw_home(self, dt, fade):
         if self.view == "lib":
             return self.draw_library(dt, fade)
+        if PIXEL:
+            return self.draw_home_px(dt, fade)
         g = self.g
         hour = time.localtime().tm_hour
         hello = omni_i18n._("greeting_morning") if 5 <= hour < 12 else omni_i18n._("greeting_afternoon") if 12 <= hour < 18 else omni_i18n._("greeting_evening")
@@ -4822,7 +4913,74 @@ class App:
             for k, ln in enumerate(sub):
                 g.text("Regular", 11, ln, x + 72, ty + size + 6 + 15 * k,
                        alpha(ON_TEXT if on else MUTED, (230 if on else 255) * fade))
-        self.draw_footer([("A", omni_i18n._("ui_hint_open"), TEXT), ("POWER", omni_i18n._("ui_hint_power"), MUTED)])
+        self.draw_footer([("A", omni_i18n._("ui_hint_open"), TEXT), ("START", omni_i18n._("bon_hint_menu"), MUTED)])
+
+    def draw_home_px(self, dt, fade):
+        """Tela inicial no estilo do Bonbloop: a grade de slots separados por linhas finas,
+        rótulo pequeno com ícone em cima, nome grande em caixa alta e o escolhido invertido."""
+        g = self.g
+        a = 255 * fade
+        hour = time.localtime().tm_hour
+        hello = omni_i18n._("greeting_morning") if 5 <= hour < 12 else omni_i18n._("greeting_afternoon") if 12 <= hour < 18 else omni_i18n._("greeting_evening")
+        hello += f", {self.player}!" if self.player else "!"
+        g.text("Bold", 20, hello, 16, 56, alpha(TEXT, a))
+        hc = self.home_check
+        if hc:
+            n = len(self.alerts)
+            if n == 0:
+                lvl, msg = "ok", omni_i18n._("ui_hud_good_health")
+            else:
+                lvl = "problema" if any(l == "problema" for l, _ in self.alerts.values()) else "aviso"
+                msg = omni_i18n._("home_alert_count").format(count=sum(k for _, k in self.alerts.values()))
+            g.rrect(16, 86, 8, 8, 0, alpha(LEVEL[lvl], a), feather=0)
+        else:
+            msg = omni_i18n._("home_analyzing_device")
+            blink = int(self.t * 3) % 2
+            g.rrect(16, 86, 8, 8, 0, alpha(MUTED, a * blink), feather=0)
+        g.text("Regular", 13, msg, 32, 90, alpha(MUTED, a), "l", "m")
+
+        rows = (len(CARDS) + COLS - 1) // COLS
+        x0, y0, gw, gh = 16, 106, W - 32, 318
+        cw, ch = gw / COLS, gh / rows
+        pos = lambda i: (x0 + (i % COLS) * cw, y0 + (i // COLS) * ch)
+        self.hits_home = [(i, *pos(i), cw, ch) for i in range(len(CARDS))]
+        line = alpha(hexc("3a3b5e"), a)
+        for c in range(1, COLS):          # linhas finas entre os slots, como no Bonbloop
+            g.rrect(x0 + c * cw, y0 + 6, 1, gh - 12, 0, line, feather=0)
+        for r in range(1, rows):
+            g.rrect(x0 + 6, y0 + r * ch, gw - 12, 1, 0, line, feather=0)
+        tx, ty_ = pos(self.sel)
+        if self.deliver is None:
+            self.deliver, self.sel_x, self.sel_y = self.t, tx, ty_
+        self.sel_x = approach(self.sel_x, tx, dt, 22)
+        self.sel_y = approach(self.sel_y, ty_, dt, 22)
+        hw, hh = int(cw - 8), int(ch - 8)   # o destaque desliza como textura: sem geometria nova por quadro
+        g.sprite(("hl-px", hw, hh), hw, hh, 0, lambda ox, oy: g.rrect(ox, oy, hw, hh, 0, ACCENT[0], feather=0),
+                 round(self.sel_x) + 4, round(self.sel_y) + 4, a)
+        for i, (cid, title, ic, c1, c2) in enumerate(CARDS):
+            x, y = pos(i)
+            on = i == self.sel
+            fg = ON_TEXT if on else TEXT
+            acc = ON_TEXT if on else hexc(c1)
+            soft = alpha(ON_TEXT, 190) if on else MUTED
+            px, py = round(x + 14), round(y + 14)
+            g.icon(ic, px, py - 1, 16, alpha(acc, a))
+            g.text("Regular", 13, f"{i + 1:02d}", px + 22, py + 7, alpha(acc, a), "l", "m")
+            name = title.upper()
+            room = cw - 28
+            size = next((sz for sz in (20, 16, 13) if g.measure("Bold", sz, name)[0] <= room), 13)
+            g.text("Bold", size, name, px, py + 22, alpha(fg, a))
+            for k, ln in enumerate(g.wrap("Regular", 12, self.card_subtitle(cid), room)[:2]):
+                g.text("Regular", 12, ln, px, py + 48 + 15 * k, alpha(soft, a))
+            if cid in self.alerts:        # selo do alerta: quadrado na cor do nível, com a contagem
+                lvl, n = self.alerts[cid]
+                bx, by = round(x + cw - 30), py - 2
+                blink = 0.6 + 0.4 * (int(self.t * 2 + i) % 2)
+                g.rrect(bx, by, 18, 18, 0, alpha(LEVEL[lvl], a * blink), feather=0)
+                g.text("Bold", 10, str(n), bx + 9, by + 9, alpha(ON_TEXT, a), "c", "m")
+        self.draw_footer([("A", omni_i18n._("ui_hint_open"), TEXT), ("START", omni_i18n._("bon_hint_menu"), MUTED)])
+        g.text("Regular", 13, f"{CARDS[self.sel][1].upper()} {self.sel + 1}/{len(CARDS)}", W - 22, H - 22,
+               alpha(hexc("6667ab"), a), "r", "m")
 
     def page_alerts(self, cid):
         """[(nível, texto)] dos avisos e problemas da página e das subpáginas dela (com o nome da
@@ -4849,7 +5007,7 @@ class App:
             msg = {"ok": omni_i18n._("ui_hud_all_good"), "aviso": omni_i18n._("ui_hud_warnings"),
                    "problema": omni_i18n._("ui_hud_needs_attention")}[lvl]
             if cid in ("geral", "sobre"):
-                lvl, msg = "info", f"Omni36OS {omni_version()}"
+                lvl, msg = "info", f"BonOS36 {omni_version()}"
             alerts = self.page_alerts(cid) if cid in TWO_COLS else []
             if alerts:                    # sem painel: a linha diz qual é o alerta (e de onde vem)
                 lvl = "problema" if any(lv == "problema" for lv, _ in alerts) else "aviso"
@@ -5192,7 +5350,7 @@ class App:
         else:
             tgt = card_info(self.page)
         # cor troca de uma vez: uma cor intermediária por quadro refaria a geometria
-        self.accent = [hexc(tgt[3]), hexc(tgt[4])]
+        self.accent = list(ACCENT)       # BonOS36: o destaque é sempre o lilás do Bonbloop
         self.page_anim = approach(self.page_anim, 1.0 if self.page else 0.0, dt, 12)
         g = self.g
         g.clear()
@@ -5257,6 +5415,8 @@ class App:
         console passa da imagem do boot para a abertura do Omni36OS sem a tela mudar. Sempre nas
         cores do tema escuro, que são as do boot."""
         g = self.g
+        if PIXEL:
+            return self.draw_welcome_px()
         g.vgradient(hexc("0b1024"), hexc("140f30"))
         g.blob(50, 10, 260, (*BOOT_CIANO[:3], 40))
         g.blob(610, 490, 260, (*BOOT_ROXO[:3], 40))
@@ -5277,6 +5437,36 @@ class App:
         g.text("SemiBold", 16, nome[0].upper(), x0 + 26, y0 + 25, hexc("0b1024"), "c", "m")
         g.text("SemiBold", 16, nome, x0 + 56, y0 + 25, hexc("f4f6ff"), "l", "m")
 
+    def draw_welcome_px(self, progress=None):
+        """Abertura do BonOS36 no estilo do Bonbloop: fundo preto, a marca em pixel grande, o nome
+        do jogador numa caixa invertida e a barra verde de carregamento com o trilho fino."""
+        g = self.g
+        g.vgradient(hexc("09090c"), hexc("09090c"))
+        lil, grn, vio = hexc("d9daf4"), hexc("3ba488"), hexc("8b5cf6")
+        # o quadrado da marca, com o "loop" do Bonbloop: quatro barras que sobem e descem
+        bx, by = W // 2 - 32, 92
+        g.rrect(bx, by, 64, 64, 0, lil, feather=0)
+        for k in range(4):
+            hgt = 10 + int(28 * (0.5 + 0.5 * math.sin(self.t * 4 + k * 0.9)))
+            g.rrect(bx + 10 + k * 12, by + 54 - hgt, 8, hgt, 0, hexc("09090c"), feather=0)
+        g.text("Regular", 20, omni_i18n._("ui_welcome_back").upper(), W / 2, 196, hexc("9a9bc4"), "c")
+        parts = [("Bon", lil), ("OS", vio), ("36", grn)]
+        x = W / 2 - sum(g.measure("Bold", 60, t)[0] for t, _ in parts) / 2
+        for t, c in parts:
+            x += g.text("Bold", 60, t, x, 222, c)
+        nome = (self.player or omni_i18n._("ui_welcome_player")).upper()
+        w = g.measure("Regular", 20, nome)[0] + 28
+        x0 = round((W - w) / 2)
+        g.rrect(x0, 318, w, 34, 0, lil, feather=0)
+        g.text("Regular", 20, nome, W / 2, 335, hexc("09090c"), "c", "m")
+        if progress is not None:          # trilho fino e barra verde, como os níveis do Bonbloop
+            tx, tw = W // 2 - 140, 280
+            g.rrect(tx, 396, tw, 2, 0, hexc("3a3b5e"), feather=0)
+            g.rrect(tx, 394, max(4, round(tw * progress)), 6, 0, grn, feather=0)
+            g.rrect(tx + round(tw * progress) - 1, 390, 2, 14, 0, lil, feather=0)
+        self.draw_dots(H - 42)
+        g.text("Regular", 13, f"BONOS36 {omni_version()}", W - 22, H - 22, hexc("6667ab"), "r", "m")
+
     def draw_loading(self, dt):
         g = self.g
         if self.results and self.warm:
@@ -5286,9 +5476,12 @@ class App:
             self.load_done = self.load_total
         frac = self.load_done / max(1, self.load_total)
         self.load_shown = approach(self.load_shown, frac, dt, 10)
-        self.draw_welcome()
-        # a única diferença para a tela do boot: o anel girando em volta do ícone
-        g.arc(W / 2, 170, 100, 4, self.t * 300 % 360, self.t * 300 % 360 + 260, alpha(BOOT_CIANO, 230))
+        if PIXEL:
+            self.draw_welcome_px(self.load_shown)
+        else:
+            self.draw_welcome()
+            # a única diferença para a tela do boot: o anel girando em volta do ícone
+            g.arc(W / 2, 170, 100, 4, self.t * 300 % 360, self.t * 300 % 360 + 260, alpha(BOOT_CIANO, 230))
         if (self.results or self.fast) and not self.warm and self.load_shown > 0.98:
             self.loading = False
             self.deliver = None           # a entrega do Ports começa agora, com o menu na tela
@@ -5345,7 +5538,7 @@ class App:
             self.deliver = -99.0            # monta o destaque pronto (sem a entrega)
             self.g.begin_layer(self.g.layer("warm"))
             for i, c in enumerate(CARDS):   # destaque, selo e cor de cada cartão
-                self.sel, self.accent = i, [hexc(c[3]), hexc(c[4])]
+                self.sel, self.accent = i, list(ACCENT)
                 self.draw_header()
                 self.draw_home(0.016, 1)
             self.sel, self.sel_x, self.sel_y, self.accent, self.deliver = keep

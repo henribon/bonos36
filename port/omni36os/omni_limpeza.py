@@ -34,7 +34,9 @@ KEEP_LANG = ("pt", "pt_BR", "en", "en_US", "en_GB", "locale.alias")
 
 
 def done():
-    return os.path.exists(MARK)
+    # BonOS36 mantém o EmulationStation, o RetroArch e os emuladores: a limpeza de um sistema só de
+    # ports nunca roda (ela pararia serviços do ES e apagaria sobras de emuladores).
+    return True
 
 
 def log(msg):

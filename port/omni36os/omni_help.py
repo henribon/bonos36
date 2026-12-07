@@ -230,8 +230,8 @@ NOVIDADES = [
     ]),
 ]
 
-MANUAL = """# O que é o Omni36OS
-O Omni36OS é um sistema só de ports para o R36S, feito sobre o dArkOSen. Abre os ports, toca músicas e vídeos, guarda notas e cuida do console: verifica bateria, som, tela, processador e cartões, aponta o que está errado e corrige com um botão.
+MANUAL = """# O que é o BonOS36
+O BonOS36 é um sistema só de ports para o R36S, feito sobre o dArkOSen. Abre os ports, toca músicas e vídeos, guarda notas e cuida do console: verifica bateria, som, tela, processador e cartões, aponta o que está errado e corrige com um botão.
 Não usa inteligência artificial: são verificações e scripts fixos. A internet só é usada para buscar capas e descrições, acertar a hora e procurar atualizações.
 
 # Como usar
@@ -240,7 +240,7 @@ A: abrir ou confirmar. B: voltar. O botão de power abre Energia (suspender, rei
 L1/R1: rolam o diagnóstico (painel da esquerda) quando ele não cabe; "L1: N acima" e "R1: mais N" mostram o que está escondido. No manual e nas listas, L1/R1 pulam de bloco em bloco.
 Nas opções de valor (modo do processador, limites), use esquerda e direita. Em Tela e som, as barras (volume, brilho, contraste) e as escolhas mudam com o analógico esquerdo, e o direcional só navega.
 Cada página explica a opção escolhida no topo do painel da esquerda (lâmpada roxa).
-Se os botões A e B estiverem trocados no sistema, o Omni36OS segue a mesma troca.
+Se os botões A e B estiverem trocados no sistema, o BonOS36 segue a mesma troca.
 
 # Pontos de alerta
 Um ponto amarelo (aviso) ou vermelho (problema) em um card mostra quantas coisas precisam de atenção ali. Abra o card para ver a causa.
@@ -261,11 +261,11 @@ Contraste: barra de 0 a 100% (50% é o normal, gamma 1.0); acima de 50% a imagem
 Volume: o som do console. O último volume fica salvo: ao ligar, o console volta com ele (antes voltava sempre em 40%). "Restaurar áudio" conserta o som quando ele some ou sai pelo lugar errado: põe de volta o arquivo de som do sistema (.asoundrc), aponta a saída para o lugar certo e deixa o volume em 40%.
 A saída de som é automática: com o fone encaixado, o som sai só no fone; sem ele, só no alto-falante. A troca acontece na hora e vale também no boot e depois de um jogo que mexa no som.
 Cor do LED: verde ou vermelho, também no boot. Com a bateria em 10% ou menos, o LED pisca.
-"Detalhes da tela" mostra o modelo da sua tela, diz qual opção escolher no SELECT MODEL ao atualizar o Omni36OS e avisa se o aparelho é um clone.
-Cartão em outro console, com outra tela (tela preta ou imagem errada): quando aparecer "Carregando", aperte e segure L1 + R1 até ouvir um arpejo; a tela do teste entra no lugar. O Omni36OS refaz a escolha da tela: a cada tela toca uma campainha e pergunta "Está vendo esta tela?"; aperte qualquer botão quando ela aparecer certa. Sem resposta, passa para a próxima e reinicia sozinho (uns 5 minutos no pior caso). Com a tela funcionando, use Ferramentas > Trocar DTB (o botão Trocar libera depois de 10 segundos): o console reinicia mostrando "Modo de busca de DTB" no lugar do Carregando e começa o teste. Pelo PC também dá: crie o arquivo vazio omni36os-tela/testar na partição BOOT.
+"Detalhes da tela" mostra o modelo da sua tela, diz qual opção escolher no SELECT MODEL ao atualizar o BonOS36 e avisa se o aparelho é um clone.
+Cartão em outro console, com outra tela (tela preta ou imagem errada): quando aparecer "Carregando", aperte e segure L1 + R1 até ouvir um arpejo; a tela do teste entra no lugar. O BonOS36 refaz a escolha da tela: a cada tela toca uma campainha e pergunta "Está vendo esta tela?"; aperte qualquer botão quando ela aparecer certa. Sem resposta, passa para a próxima e reinicia sozinho (uns 5 minutos no pior caso). Com a tela funcionando, use Ferramentas > Trocar DTB (o botão Trocar libera depois de 10 segundos): o console reinicia mostrando "Modo de busca de DTB" no lugar do Carregando e começa o teste. Pelo PC também dá: crie o arquivo vazio omni36os-tela/testar na partição BOOT.
 
 # Rede
-Data, hora e fuso se acertam sozinhos: na primeira vez que o console pega internet depois de ligar, o Omni36OS descobre o fuso pela conexão, acerta a hora, grava no relógio do console e desliga o serviço de hora até o próximo boot.
+Data, hora e fuso se acertam sozinhos: na primeira vez que o console pega internet depois de ligar, o BonOS36 descobre o fuso pela conexão, acerta a hora, grava no relógio do console e desliga o serviço de hora até o próximo boot.
 "Ligar o Wi-Fi" liga e desliga o adaptador, "Procurar redes" liga o Wi-Fi se ele estiver desligado e lista as redes por perto (com cadeado pede a senha no teclado; START confirma), "Redes salvas" conecta de novo ou esquece uma, "Desconectar" sai da rede atual, "Ancoragem celular" liga ou desliga a internet do celular conectado por USB. O painel mostra a rede, o sinal e o IP do console, e se atualiza sozinho. Na pílula de estado, o ícone do Wi-Fi aparece riscado sem adaptador ou com o rádio desligado, apagado quando está ligado sem rede e, conectado, com as ondas da força do sinal.
 "Rede pelo cabo USB": o console vira uma placa de rede no cabo.
 - Modo universal: o console dá o IP ao PC. No PC: ssh omni@10.44.44.1.
@@ -277,24 +277,24 @@ A página mostra o IP e os comandos para o PC, e se atualiza sozinha. A rede USB
 "Testar o controle" mostra o R36S com cada botão aceso ao apertar, os gatilhos L2/R2 e a posição dos analógicos. Para sair, segure SELECT + START por 1 segundo (B também é testado).
 "Inverter botões": Ligado troca A com B e X com Y.
 "Atalhos": combinações com o botão FN que valem dentro dos jogos (veja Atalhos abaixo).
-Botão de power: um toque abre Energia (Cancelar, Suspender, Reiniciar e Desligar); outro toque com o menu aberto desliga com segurança. FN + power desliga na hora, fechando o jogo e gravando tudo antes. Segurar o power por uns 8 s sempre desliga à força: isso é do chip de energia, não do Omni36OS. O botão de reset reinicia por hardware e não pode ser mudado.
+Botão de power: um toque abre Energia (Cancelar, Suspender, Reiniciar e Desligar); outro toque com o menu aberto desliga com segurança. FN + power desliga na hora, fechando o jogo e gravando tudo antes. Segurar o power por uns 8 s sempre desliga à força: isso é do chip de energia, não do BonOS36. O botão de reset reinicia por hardware e não pode ser mudado.
 "Consertar atalhos" reinicia o serviço que cuida do brilho e do volume pelos botões.
-Serviços que falham no boot aparecem aqui. A falha do dmc-governor (ajuste da RAM) tem conserto com um botão; a do systemd-remount-fs é conhecida e inofensiva no Omni36OS.
+Serviços que falham no boot aparecem aqui. A falha do dmc-governor (ajuste da RAM) tem conserto com um botão; a do systemd-remount-fs é conhecida e inofensiva no BonOS36.
 
 # Atalhos (dentro de Controles)
 Valem com um port aberto. Cada atalho tem Ligado ou Desligado na página, e os botões abaixo são os que estão valendo agora:
 «fps»: em ciclo: FPS; FPS e CPU; FPS, CPU e GPU; FPS, CPU, GPU e RAM usada (MB); esconde. Tudo na mesma pílula. O contador fica no canto de cima e mostra quadros por segundo, temperatura e bateria. O FPS fica verde de 50 para cima, amarelo de 28 a 49 e vermelho abaixo disso. A temperatura fica amarela a partir de 65 °C e vermelha a partir de 75 °C. A bateria fica amarela até 30% e vermelha até 15%; carregando, aparece um raio verde.
 «limite»: liga ou desliga o limite de 30 FPS. Em jogo leve, economiza bateria e esquenta menos. Um traço roxo no contador mostra que o limite está ligado.
-«captura»: captura de tela na pasta imagens dentro da pasta do jogo (ex.: ports/daytona/imagens), em .bmp com o nome do port e a hora, sem o contador. Vale em qualquer cartão. Aparece "CAPTURA SALVA" embaixo, no centro. Fora de um jogo, FN + Y grava a tela do Omni36OS em PNG na pasta imagens do cartão 1 (EASYROMS/imagens); dá para ver em Arquivos.
-«fechar» (segure 1 s): fecha o jogo e volta ao Omni36OS. Serve para port travado ou sem opção de sair. Este é fixo.
-"Personalizar um atalho": escolha o atalho e aperte a tecla nova; ele vira FN + essa tecla. O Omni36OS recusa o que já é do sistema ou de outro atalho. "Voltar aos botões padrão" desfaz (FN + X, FN + B e FN + Y).
+«captura»: captura de tela na pasta imagens dentro da pasta do jogo (ex.: ports/daytona/imagens), em .bmp com o nome do port e a hora, sem o contador. Vale em qualquer cartão. Aparece "CAPTURA SALVA" embaixo, no centro. Fora de um jogo, FN + Y grava a tela do BonOS36 em PNG na pasta imagens do cartão 1 (EASYROMS/imagens); dá para ver em Arquivos.
+«fechar» (segure 1 s): fecha o jogo e volta ao BonOS36. Serve para port travado ou sem opção de sair. Este é fixo.
+"Personalizar um atalho": escolha o atalho e aperte a tecla nova; ele vira FN + essa tecla. O BonOS36 recusa o que já é do sistema ou de outro atalho. "Voltar aos botões padrão" desfaz (FN + X, FN + B e FN + Y).
 Pelo botão de power, com um jogo aberto: o jogo congela e o menu Energia abre por cima com as mesmas opções (mostrar o contador, limitar a 30 FPS, captura de tela e fechar o jogo), além de suspender, reiniciar e desligar. Captura e contador valem quando o jogo volta.
 O sistema (ogage) já usa: FN + cima/baixo e FN + volume para o brilho; FN com L1/R1, esquerda/direita, A, L3 e R3 para ajustes do sistema; SELECT + FN fala a bateria; FN + power desliga gravando tudo.
-O contador, o limite e a captura funcionam em ports que desenham com OpenGL ES (a maioria). Ports em 32 bits também. Os que trocam o LD_PRELOAD (como o Cuphead) não aceitam o contador, o limite nem a captura: o atalho mostra um aviso, uma vez por partida. Fechar continua valendo, inclusive em ports que rodam à parte. Com o FN apertado, a tecla do atalho fica só com o Omni36OS: o jogo não a recebe.
+O contador, o limite e a captura funcionam em ports que desenham com OpenGL ES (a maioria). Ports em 32 bits também. Os que trocam o LD_PRELOAD (como o Cuphead) não aceitam o contador, o limite nem a captura: o atalho mostra um aviso, uma vez por partida. Fechar continua valendo, inclusive em ports que rodam à parte. Com o FN apertado, a tecla do atalho fica só com o BonOS36: o jogo não a recebe.
 
 # Bateria (dentro de Tela e som)
 O painel mostra a carga, se está carregando, o brilho e o modo do processador. Com o brilho alto ou o processador no máximo, aparece a dica de economia com um botão. O processador se ajusta em Desempenho.
-Bateria no fim (a porcentagem do R36S não é confiável, por isso os limites são altos): em 30% o Omni36OS sugere conectar o carregador; em 15%, sugere salvar o progresso (num jogo, o contador surge com a bateria em vermelho). Em 10%, sem o carregador, o Omni36OS fecha o jogo dando tempo de ele salvar, grava tudo e desliga, em vez de o console apagar de repente.
+Bateria no fim (a porcentagem do R36S não é confiável, por isso os limites são altos): em 30% o BonOS36 sugere conectar o carregador; em 15%, sugere salvar o progresso (num jogo, o contador surge com a bateria em vermelho). Em 10%, sem o carregador, o BonOS36 fecha o jogo dando tempo de ele salvar, grava tudo e desliga, em vez de o console apagar de repente.
 "Calibrar a bateria" abre a página da calibração. Calibre quando a porcentagem pular ou o aparelho desligar com carga sobrando:
 1. Carregue até o fim e tire o carregador.
 2. Toque em "Iniciar a calibração" e use o console normalmente (pode jogar) até ele desligar sozinho. Uma amostra por minuto fica gravada em /usr/local/etc/battery-cal.
@@ -315,34 +315,34 @@ No Arquivos, abrir uma música, um vídeo ou um texto (txt, md, log, ini, cfg, c
 No menu, o processador, a GPU e a memória ficam no mínimo: o console esfria e a bateria rende. Só um vídeo tocando faz o processador subir conforme a carga. Ao abrir um port, tudo sobe até os limites abaixo; ao voltar, desce de novo.
 Limite do processador (nos ports): 1296 MHz é o padrão. De 1368 a 1512 MHz é overclock (OC).
 Limite da GPU (nos ports): 520 MHz é o padrão; 600 MHz é overclock.
-O overclock só é liberado com o aparelho abaixo de 70 °C. Se ele esquentar com o OC ligado, o Omni36OS sugere voltar ao padrão.
+O overclock só é liberado com o aparelho abaixo de 70 °C. Se ele esquentar com o OC ligado, o BonOS36 sugere voltar ao padrão.
 Memória extra (zram): desligada por padrão. 256, 512 ou 768 MB de memória comprimida na RAM, que segura ports pesados que fecham por falta de memória. Vale na hora e nos próximos boots; custa um pouco de processador.
-"Liberar overclock" mexe no arquivo de hardware do boot (DTB): libera as frequências de 1368 a 1512 MHz e a GPU de 600 MHz. Tem trava: aviso vermelho com contagem e depois A apertado 5 vezes. Antes de mudar, o Omni36OS guarda uma cópia do DTB. Vale depois de reiniciar; o limite se escolhe em "Limite do processador" e "Limite da GPU".
+"Liberar overclock" mexe no arquivo de hardware do boot (DTB): libera as frequências de 1368 a 1512 MHz e a GPU de 600 MHz. Tem trava: aviso vermelho com contagem e depois A apertado 5 vezes. Antes de mudar, o BonOS36 guarda uma cópia do DTB. Vale depois de reiniciar; o limite se escolhe em "Limite do processador" e "Limite da GPU".
 
 # Cartões
 Tudo sobre onde ficam os jogos: os cartões, o pendrive e a porta USB. As ações que reiniciam ou apagam ficam no fim da página.
-⟦"Origem dos jogos": ROMS (cartão 1), ROMS2 (cartão 2) ou ROMS e ROMS2. Ao sair da página depois de trocar (B ou START), o Omni36OS procura os jogos e os ports de novo, uma vez só, e atualiza a biblioteca e o Testar ports. Com as duas, o mesmo sistema dos dois cartões vira uma lista só. Sem o segundo cartão (ROMS2), a opção nem aparece e tudo vem do ROMS. Antes de tirar o cartão 2, use "Ejetar cartão 2": tirado montado, ele pode corromper, e o Omni36OS mostra um alerta vermelho.⟧
+⟦"Origem dos jogos": ROMS (cartão 1), ROMS2 (cartão 2) ou ROMS e ROMS2. Ao sair da página depois de trocar (B ou START), o BonOS36 procura os jogos e os ports de novo, uma vez só, e atualiza a biblioteca e o Testar ports. Com as duas, o mesmo sistema dos dois cartões vira uma lista só. Sem o segundo cartão (ROMS2), a opção nem aparece e tudo vem do ROMS. Antes de tirar o cartão 2, use "Ejetar cartão 2": tirado montado, ele pode corromper, e o BonOS36 mostra um alerta vermelho.⟧
 ⟦"Ejetar cartão 2" grava o que falta e desmonta o cartão 2 para tirar sem desligar; com um cartão posto e desmontado, aparece "Montar cartão 2". A página se atualiza sozinha quando o cartão entra ou sai. Tirado sem ejetar, aparece um alerta vermelho (num jogo, ao voltar ao menu): ponha de volta, monte e use "Verificar e reparar os jogos".⟧
 "Detalhe do cartão"⟦ (com dois cartões, "Detalhe dos cartões")⟧: mostra a marca, o tamanho, o espaço livre e o ocupado do cartão inteiro e testa a escrita e a leitura de cada cartão; leva até um minuto. O espaço livre aparece no painel. Cartões genéricos sem marca costumam ser lentos e falhar mais: o detalhe avisa quando o cartão não tem marca identificada (não é alerta).
-O Omni36OS avisa quando um cartão passa de 90% de uso ou tem menos de 1 GB livre.
-"Verificar e reparar os jogos" reinicia o aparelho e roda o reparo do Omni36OS (fsck.exfat) com o cartão desmontado. Depois o resultado aparece neste card, e o log fica em /boot/sd2_scan.log (segundo cartão) ou /boot/sd1p3_scan.log (só o cartão do sistema).
+O BonOS36 avisa quando um cartão passa de 90% de uso ou tem menos de 1 GB livre.
+"Verificar e reparar os jogos" reinicia o aparelho e roda o reparo do BonOS36 (fsck.exfat) com o cartão desmontado. Depois o resultado aparece neste card, e o log fica em /boot/sd2_scan.log (segundo cartão) ou /boot/sd1p3_scan.log (só o cartão do sistema).
 
 Modo pendrive:
 Liga o modo pendrive: com o cabo de dados no PC, a partição ⟦ROMS2 (cartão 2) ou ⟧ROMS (cartão 1⟦; com dois cartões, escolha em "Partição no PC", que só aparece com o cartão 2⟧) aparece como um pendrive para copiar ports.
 Ligar reinicia o aparelho como pendrive. Enquanto estiver ligado, o Wi-Fi não funciona, porque usa a mesma porta. Se a rede USB estiver ligada, ela desliga sozinha.
-Ao conectar o PC, o Omni36OS fecha para soltar a partição. Durante a cópia, a tela mostra "COPIANDO PARA O CONSOLE..." ou "COPIANDO PARA O PC...". Com o PC ainda gravando, o B espera a cópia terminar. Ao ejetar no PC, tirar o cabo ou apertar B (ou Select + Start), o console devolve a partição e reinicia sozinho no modo normal, com o Wi-Fi. O modo vale só para aquele boot: qualquer reinício volta ao normal.
+Ao conectar o PC, o BonOS36 fecha para soltar a partição. Durante a cópia, a tela mostra "COPIANDO PARA O CONSOLE..." ou "COPIANDO PARA O PC...". Com o PC ainda gravando, o B espera a cópia terminar. Ao ejetar no PC, tirar o cabo ou apertar B (ou Select + Start), o console devolve a partição e reinicia sozinho no modo normal, com o Wi-Fi. O modo vale só para aquele boot: qualquer reinício volta ao normal.
 "Restaurar boot" volta o arquivo de boot original se algo der errado.
 "Limpar lixo do Mac" apaga os arquivos ._ e .DS_Store que o macOS cria ao copiar. Eles aparecem como ports fantasmas na biblioteca. A busca leva até um minuto.
 "Montar pendrive" monta um pendrive ligado no OTG em /mnt/usbdrive (FAT, exFAT ou NTFS). Com ele montado, o mesmo botão vira "Desmontar pendrive": use antes de tirar. Com essa opção escolhida, o painel da esquerda diz se o pendrive foi reconhecido, qual é e se já está montado.
 
 # Ferramentas
 "Arquivos": navega pelo cartão (/roms⟦, /roms2⟧) e pelo pendrive. A abre a pasta (ou a imagem, em tela cheia: esquerda/direita passa para a próxima, A mostra ou esconde o nome, B volta), B sobe um nível, X abre as opções do item (copiar, mover, renomear, apagar) e START abre as opções da pasta (colar aqui, nova pasta). Músicas, vídeos e textos abrem direto no app de Aplicativos. Para copiar: X > Copiar no item, vá até a pasta de destino e START > Colar aqui. Apagar pede confirmação, com Cancelar já escolhido.
-"PortMaster" abre em tela cheia; o Omni36OS volta quando ele fecha. Para copiar, mover, renomear e apagar, use "Arquivos", aqui mesmo no Omni36OS.
+"PortMaster" abre em tela cheia; o BonOS36 volta quando ele fecha. Para copiar, mover, renomear e apagar, use "Arquivos", aqui mesmo no BonOS36.
 As outras ferramentas do sistema ficam nos cards: Testar o controle (Controles), Trocar a senha (Geral > Segurança), Wi-Fi e rede pelo cabo (Rede), pendrive (Cartões), Calibrar a bateria (Tela e som), Liberar overclock (Desempenho). Tudo o que mexe no boot abre um aviso vermelho com contagem; Cancelar fica escolhido desde o início.
 
 # Testar ports (dentro de Ferramentas)
 Mostra os ports das pastas escolhidas em Cartões > Origem dos jogos.
-Escolha um port e aperte A: o Omni36OS fecha, o port abre como pela biblioteca e, depois de 15 segundos, é encerrado sozinho. O Omni36OS volta com o resultado.
+Escolha um port e aperte A: o BonOS36 fecha, o port abre como pela biblioteca e, depois de 15 segundos, é encerrado sozinho. O BonOS36 volta com o resultado.
 Passou: o port ficou aberto os 15 segundos.
 Falhou: o port fechou antes. O relatório fica em logs/teste de ports/teste_<nome do port>.txt, no cartão 1 (dá para ler em Notas > Logs), com a saída do port, os logs da pasta dele, as mensagens do kernel e o estado do sistema.
 A lista mostra o último resultado de cada port, e as falhas viram alerta no card.
@@ -351,14 +351,14 @@ A lista mostra o último resultado de cada port, e as falhas viram alerta no car
 O teste encerra também o que o port deixa rodando à parte (como o Cuphead), para o jogo não ficar por baixo do menu.
 "Limpar avisos de falha" tira o alerta do card depois que você já viu as falhas. O resultado continua na lista até o port ser testado de novo; se o novo teste falhar, o aviso volta.
 Ports com menu próprio (como Daytona USA e NFSU1) passam quando o menu abre: o teste não aperta botões.
-Quando o port falha, o Omni36OS lê o relatório e mostra a causa provável (script do Windows, arquivo sem permissão, falta de memória, runtime do PortMaster, biblioteca, glibc, arquivos do jogo, cartão exFAT, travamento). Se houver conserto seguro, aparece "Corrigir e testar de novo": ele corrige (permissão, formato dos scripts ou memória extra) e testa outra vez. Se ainda falhar, a correção é desfeita. O diagnóstico também fica no relatório.
+Quando o port falha, o BonOS36 lê o relatório e mostra a causa provável (script do Windows, arquivo sem permissão, falta de memória, runtime do PortMaster, biblioteca, glibc, arquivos do jogo, cartão exFAT, travamento). Se houver conserto seguro, aparece "Corrigir e testar de novo": ele corrige (permissão, formato dos scripts ou memória extra) e testa outra vez. Se ainda falhar, a correção é desfeita. O diagnóstico também fica no relatório.
 
 # Geral
-O que é seu e do Omni36OS, como nos Ajustes do iPhone, nesta ordem:
+O que é seu e do BonOS36, como nos Ajustes do iPhone, nesta ordem:
 "Nome do jogador": aparece na saudação do menu.
 "Segurança": senhas e trava (veja abaixo).
 "Backup": exporta e importa as configurações (veja Backup abaixo).
-"Procurar atualização" (precisa de Wi-Fi): procura uma versão nova no GitHub. Antes de instalar, o Omni36OS baixa e confere tudo; a versão de agora fica guardada. Se a nova não chegar ao menu em 3 tentativas, a anterior volta sozinha e um aviso explica. "Voltar à versão anterior" aparece depois de uma atualização e troca de volta a pedido. Deixe o carregador ligado durante a atualização.
+"Procurar atualização" (precisa de Wi-Fi): procura uma versão nova no GitHub. Antes de instalar, o BonOS36 baixa e confere tudo; a versão de agora fica guardada. Se a nova não chegar ao menu em 3 tentativas, a anterior volta sozinha e um aviso explica. "Voltar à versão anterior" aparece depois de uma atualização e troca de volta a pedido. Deixe o carregador ligado durante a atualização.
 "Verificar tudo": mostra só o que precisa de atenção em todos os cards (tela e som, bateria, desempenho, cartões e serviços), cada linha com o card de origem. Sem alertas, aparece "Tudo certo". O detalhe fica em cada card.
 "Sobre": este manual, os cuidados, as novidades de cada versão e os créditos (com os projetos usados como base).
 "Redefinir o sistema": volta ao primeiro boot. Apaga o nome do jogador, a trava por senha e o tema, desliga a memória extra (zram) e volta processador (Equilibrado, 1296 MHz), GPU (520 MHz) e atalhos ao padrão; depois pergunta o nome de novo. Ports, jogos, testes e as senhas do sistema e do Samba ficam.
@@ -371,10 +371,10 @@ Tudo o que é senha fica aqui. B volta para Geral.
 
 # Backup
 Geral > Backup > Exportar ou Importar.
-O backup é um snapshot do sistema: a versão do Omni36OS, todas as configurações (atalhos, Desempenho, overclock, zram, tela, gamma, som, brilho, troca de botões, músicas), as redes Wi-Fi, o nome do console e as chaves SSH. Jogos, ports e saves ficam de fora (estão nos cartões).
+O backup é um snapshot do sistema: a versão do BonOS36, todas as configurações (atalhos, Desempenho, overclock, zram, tela, gamma, som, brilho, troca de botões, músicas), as redes Wi-Fi, o nome do console e as chaves SSH. Jogos, ports e saves ficam de fora (estão nos cartões).
 Exportar pergunta onde salvar: cartão do sistema (/roms/backup/omni36os), ⟦segundo cartão (/roms2/backup/omni36os) ou ⟧pendrive (/mnt/usbdrive/backup/omni36os). Só aparece o que está no console agora, e o último lugar escolhido vem marcado. O caminho completo aparece ao terminar.
 Importar abre a pasta dos backups; navegue pelas pastas com A ("..": voltar). Cada arquivo mostra de qual módulo é, e só o backup do módulo certo pode ser importado.
-Importar volta o console exatamente ao ponto do backup: o que mudou ou surgiu depois é desfeito, inclusive a versão. No fim, o Omni36OS pede para reiniciar. Antes de importar, ele salva o que está valendo agora como "...-antes-de-importar.tar.gz".
+Importar volta o console exatamente ao ponto do backup: o que mudou ou surgiu depois é desfeito, inclusive a versão. No fim, o BonOS36 pede para reiniciar. Antes de importar, ele salva o que está valendo agora como "...-antes-de-importar.tar.gz".
 Só configurações: saves, estados, cores, shaders, temas e bancos de dados ficam de fora."""
 
 CUIDADOS = """# Antes de qualquer coisa
@@ -391,16 +391,16 @@ O aparelho reinicia e passa alguns minutos verificando. Não desligue nem tire o
 O reparo apaga entradas corrompidas: se o cartão já estava com erros, algum arquivo danificado pode sumir. Tenha backup.
 
 # Restaurar e atualizar
-Antes de atualizar o Omni36OS, copie a partição BOOT do cartão para o PC e veja em Tela e som > "Detalhes da tela" qual modelo escolher.
+Antes de atualizar o BonOS36, copie a partição BOOT do cartão para o PC e veja em Tela e som > "Detalhes da tela" qual modelo escolher.
 
 # Primeiro boot
-Na primeira vez que liga, o Omni36OS acerta a tela sozinho: se aparecer "Está vendo esta tela?", aperte qualquer botão. Se a tela ficar apagada, não desligue: ele testa a próxima tela e reinicia sozinho (cada tentativa leva menos de um minuto). Se nenhuma for confirmada, volta tudo como estava.
+Na primeira vez que liga, o BonOS36 acerta a tela sozinho: se aparecer "Está vendo esta tela?", aperte qualquer botão. Se a tela ficar apagada, não desligue: ele testa a próxima tela e reinicia sozinho (cada tentativa leva menos de um minuto). Se nenhuma for confirmada, volta tudo como estava.
 Para refazer depois, crie pelo PC o arquivo omni36os-tela/testar na partição BOOT do cartão.
 
 # Overclock
 Overclock é usar o chip acima do que a fábrica garante. Pode causar travamentos e, com o tempo, desgaste maior.
-O kernel do Omni36OS protege o aparelho: freia a 70 °C, limita a 85 °C e desliga a 115 °C. Mesmo assim, se travar ou fechar jogos sozinho, volte para 1296 MHz (CPU) e 520 MHz (GPU).
-O Omni36OS não libera o overclock com o aparelho acima de 70 °C.
+O kernel do BonOS36 protege o aparelho: freia a 70 °C, limita a 85 °C e desliga a 115 °C. Mesmo assim, se travar ou fechar jogos sozinho, volte para 1296 MHz (CPU) e 520 MHz (GPU).
+O BonOS36 não libera o overclock com o aparelho acima de 70 °C.
 
 # Bateria e calor
 Evite o overclock com a bateria fraca ou o aparelho quente.
@@ -415,14 +415,18 @@ Durante o teste não aperte botões: o port recebe os comandos.
 Se o port travar a tela, segure o botão de ligar para reiniciar; o resultado não é gravado nesse caso.
 
 # Backup e importação
-Importar volta também a versão do Omni36OS à do backup. Depois, "Procurar atualização" traz a versão nova de novo, se quiser.
+Importar volta também a versão do BonOS36 à do backup. Depois, "Procurar atualização" traz a versão nova de novo, se quiser.
 Guarde cópias dos backups fora do console (no PC, pelo pendrive).
 
 # Ao desligar
-Desligue pelo menu Energia (botão de power), nunca segurando o power: pelo menu, o Omni36OS grava tudo e desmonta o boot antes de desligar.
+Desligue pelo menu Energia (botão de power), nunca segurando o power: pelo menu, o BonOS36 grava tudo e desmonta o boot antes de desligar.
 Para fechar um port travado, use SELECT + START (segure 1 s) antes de pensar em desligar à força."""
 
-CREDITOS = """# Omni36OS
+CREDITOS = """# BonOS36
+Projeto pessoal de henribon: um fork do Omni36OS com o visual do Bonbloop e todos os emuladores do ArkOS ao lado dos ports. Licença GNU GPL v3.0. github.com/henribon/bonos36
+Fonte Pixelify Sans, licença OFL: github.com/eifetx/Pixelify-Sans
+
+# Omni36OS (projeto original)
 Sistema só de ports para o R36S, feito por mpjsilva, com a ajuda do Claude (Anthropic) no desenvolvimento. Licença GNU GPL v3.0. github.com/mpjsilva/omni36os
 
 # Agradecimento especial
@@ -451,8 +455,8 @@ Steam (capas e descrições), Wikipédia (descrições em português; texto sob 
 # Comunidade
 A comunidade do R36S, que documenta modelos, telas, clones e consertos e torna este projeto possível. Obrigado!"""
 
-MANUAL_EN = """# What is Omni36OS
-Omni36OS is a ports-only system for the R36S, based on dArkOSen. It launches ports, plays music and videos, stores notes, and takes care of the console: it checks the battery, sound, screen, processor, and cards, points out problems, and fixes them with one button.
+MANUAL_EN = """# What is BonOS36
+BonOS36 is a ports-only system for the R36S, based on dArkOSen. It launches ports, plays music and videos, stores notes, and takes care of the console: it checks the battery, sound, screen, processor, and cards, points out problems, and fixes them with one button.
 It does not use artificial intelligence: it uses fixed checks and scripts. The internet is used only to find covers and descriptions, set the time, and check for updates.
 
 # How to use
@@ -461,7 +465,7 @@ A: open or confirm. B: go back. The power button opens Power (suspend, restart, 
 L1/R1: scroll the diagnostic panel on the left when it does not fit; “L1: N above” and “R1: N more” show what is hidden. In the manual and lists, L1/R1 jump from section to section.
 For value options (processor mode, limits), use left and right. In Display & Sound, the bars (volume, brightness, contrast) and choices are changed with the left analog stick; the D-pad only navigates.
 Each page explains the selected option at the top of the left panel (purple lightbulb).
-If the system has A and B swapped, Omni36OS follows the same swap.
+If the system has A and B swapped, BonOS36 follows the same swap.
 
 # Alert indicators
 A yellow (warning) or red (problem) dot on a card shows how many items need attention. Open the card to see the cause.
@@ -482,11 +486,11 @@ Contrast: 0–100% bar (50% is normal, gamma 1.0); above 50% the image has more 
 Volume: console sound. The last volume is saved: the console starts at that volume (it used to always start at 40%). “Restore audio” fixes missing sound or sound coming from the wrong output: restores the system sound file (.asoundrc), points output to the right place, and sets volume to 40%.
 Sound output is automatic: with headphones plugged in, sound comes only through the headphones; without them, only through the speaker. The switch happens immediately and also applies at boot and after a game changes sound settings.
 LED color: green or red, including at boot. At 10% battery or less, the LED blinks.
-“Screen details” shows your screen model, tells you which option to choose in SELECT MODEL when updating Omni36OS, and warns if the device is a clone.
-Card used in another console with a different screen (black screen or wrong image): when “Loading” appears, hold L1 + R1 until you hear an arpeggio; the test screen replaces it. Omni36OS detects the screen again: each screen plays a chime and asks “Can you see this screen?”; press any button when it appears correctly. With no response, it tries the next one and restarts automatically (about 5 minutes in the worst case). Once the screen works, use Tools > Change DTB (the Change button unlocks after 10 seconds): the console restarts showing “DTB search mode” instead of Loading and starts the test. You can also do this from a PC: create the empty file omni36os-tela/testar on the BOOT partition.
+“Screen details” shows your screen model, tells you which option to choose in SELECT MODEL when updating BonOS36, and warns if the device is a clone.
+Card used in another console with a different screen (black screen or wrong image): when “Loading” appears, hold L1 + R1 until you hear an arpeggio; the test screen replaces it. BonOS36 detects the screen again: each screen plays a chime and asks “Can you see this screen?”; press any button when it appears correctly. With no response, it tries the next one and restarts automatically (about 5 minutes in the worst case). Once the screen works, use Tools > Change DTB (the Change button unlocks after 10 seconds): the console restarts showing “DTB search mode” instead of Loading and starts the test. You can also do this from a PC: create the empty file omni36os-tela/testar on the BOOT partition.
 
 # Network
-Date, time, and time zone are set automatically: the first time the console gets internet after startup, Omni36OS determines the time zone from the connection, sets the time, writes it to the console clock, and stops the time service until the next boot.
+Date, time, and time zone are set automatically: the first time the console gets internet after startup, BonOS36 determines the time zone from the connection, sets the time, writes it to the console clock, and stops the time service until the next boot.
 “Turn Wi-Fi on” enables or disables the adapter; “Scan for networks” turns Wi-Fi on if it is off and lists nearby networks (a lock means a password is required; enter it with the keyboard and press START to confirm); “Saved networks” reconnects or forgets one; “Disconnect” leaves the current network; “Phone tethering” turns the internet of a USB-connected phone on or off. The panel shows the network, signal, and console IP and refreshes automatically. In the status pill, the Wi-Fi icon is crossed out when there is no adapter or the radio is off, dim when on but not connected, and shows signal-strength waves when connected.
 “USB cable network”: the console becomes a network adapter over the cable.
 - Universal mode: the console gives the PC an IP. On the PC: ssh omni@10.44.44.1.
@@ -498,24 +502,24 @@ The page shows the IP and commands for the PC and refreshes automatically. USB n
 “Test controller” shows the R36S with each button lit when pressed, the L2/R2 triggers, and analog stick positions. To exit, hold SELECT + START for 1 second (B is tested too).
 “Swap buttons”: On swaps A with B and X with Y.
 “Shortcuts”: combinations with the FN button that work inside games (see Shortcuts below).
-Power button: one press opens Power (Cancel, Suspend, Restart, and Shut Down); pressing it again with the menu open safely shuts down. FN + power shuts down immediately, closing the game and saving everything first. Holding power for about 8 seconds always forces shutdown: this is handled by the power chip, not Omni36OS. The reset button restarts the hardware and cannot be changed.
+Power button: one press opens Power (Cancel, Suspend, Restart, and Shut Down); pressing it again with the menu open safely shuts down. FN + power shuts down immediately, closing the game and saving everything first. Holding power for about 8 seconds always forces shutdown: this is handled by the power chip, not BonOS36. The reset button restarts the hardware and cannot be changed.
 “Fix shortcuts” restarts the service that controls brightness and volume with the buttons.
-Services that fail at boot appear here. The dmc-governor failure (RAM tuning) can be fixed with one button; the systemd-remount-fs failure is known and harmless in Omni36OS.
+Services that fail at boot appear here. The dmc-governor failure (RAM tuning) can be fixed with one button; the systemd-remount-fs failure is known and harmless in BonOS36.
 
 # Shortcuts (under Controls)
 They work while a port is open. Each shortcut can be enabled or disabled on the page; the buttons below are the ones currently assigned:
 «fps»: cycles through FPS; FPS and CPU; FPS, CPU, and GPU; FPS, CPU, GPU, and used RAM (MB); hidden. All appear in the same pill. The counter is in the top corner and shows frames per second, temperature, and battery. FPS is green at 50 and above, yellow from 28 to 49, and red below that. Temperature is yellow from 65 °C and red from 75 °C. Battery is yellow at 30% or below and red at 15% or below; while charging, a green lightning bolt appears.
 «limite»: toggles the 30 FPS limit. In a lightweight game, this saves battery and reduces heat. A purple line on the counter indicates the limit is on.
-«captura»: takes a screenshot in the images folder inside the game folder (e.g. ports/daytona/imagens), as a .bmp named with the port and time, without the counter. Works on any card. “SCREENSHOT SAVED” appears at the bottom center. Outside a game, FN + Y saves an Omni36OS screen capture as PNG in the images folder on card 1 (EASYROMS/imagens); it can be viewed in Files.
-«fechar» (hold for 1 s): closes the game and returns to Omni36OS. Use for a frozen port or one with no exit option. This shortcut is fixed.
-“Customize a shortcut”: choose the shortcut and press the new key; it becomes FN + that key. Omni36OS rejects keys already used by the system or another shortcut. “Restore default buttons” undoes this (FN + X, FN + B, and FN + Y).
+«captura»: takes a screenshot in the images folder inside the game folder (e.g. ports/daytona/imagens), as a .bmp named with the port and time, without the counter. Works on any card. “SCREENSHOT SAVED” appears at the bottom center. Outside a game, FN + Y saves an BonOS36 screen capture as PNG in the images folder on card 1 (EASYROMS/imagens); it can be viewed in Files.
+«fechar» (hold for 1 s): closes the game and returns to BonOS36. Use for a frozen port or one with no exit option. This shortcut is fixed.
+“Customize a shortcut”: choose the shortcut and press the new key; it becomes FN + that key. BonOS36 rejects keys already used by the system or another shortcut. “Restore default buttons” undoes this (FN + X, FN + B, and FN + Y).
 Using the power button while a game is open: the game freezes and the Power menu appears over it with the same options (show counter, limit to 30 FPS, screenshot, and close game), as well as suspend, restart, and shut down. Screenshot and counter settings apply when the game resumes.
 The system (ogage) already uses: FN + up/down and FN + volume for brightness; FN with L1/R1, left/right, A, L3, and R3 for system controls; SELECT + FN speaks the battery level; FN + power shuts down after saving everything.
-The counter, limit, and screenshot work in ports that render with OpenGL ES (most of them), including 32-bit ports. Ports that replace LD_PRELOAD (such as Cuphead) do not support the counter, limit, or screenshot: the shortcut displays a warning once per play session. Close still works, including for ports that run separately. While FN is held, the shortcut key is reserved for Omni36OS and the game does not receive it.
+The counter, limit, and screenshot work in ports that render with OpenGL ES (most of them), including 32-bit ports. Ports that replace LD_PRELOAD (such as Cuphead) do not support the counter, limit, or screenshot: the shortcut displays a warning once per play session. Close still works, including for ports that run separately. While FN is held, the shortcut key is reserved for BonOS36 and the game does not receive it.
 
 # Battery (under Display & Sound)
 The panel shows charge, whether the battery is charging, brightness, and processor mode. When brightness is high or the processor is at maximum, a one-button power-saving suggestion appears. Adjust the processor in Performance.
-Low battery (the R36S percentage is unreliable, so the thresholds are high): at 30%, Omni36OS suggests connecting the charger; at 15%, it suggests saving progress (in a game, the counter appears with the battery in red). At 10%, without a charger, Omni36OS closes the game and gives it time to save, saves everything, and shuts down instead of letting the console switch off suddenly.
+Low battery (the R36S percentage is unreliable, so the thresholds are high): at 30%, BonOS36 suggests connecting the charger; at 15%, it suggests saving progress (in a game, the counter appears with the battery in red). At 10%, without a charger, BonOS36 closes the game and gives it time to save, saves everything, and shuts down instead of letting the console switch off suddenly.
 “Calibrate battery” opens the calibration page. Calibrate if the percentage jumps or the device shuts down with charge remaining:
 1. Charge fully and unplug the charger.
 2. Tap “Start calibration” and use the console normally (you can play) until it shuts down by itself. One sample per minute is saved in /usr/local/etc/battery-cal.
@@ -536,34 +540,34 @@ In Files, opening music, a video, or text (txt, md, log, ini, cfg, conf) opens t
 In the menu, the processor, GPU, and memory stay at minimum: the console stays cool and battery lasts longer. Only video playback makes the processor scale with load. When a port opens, everything rises to the limits below; when you return, it drops again.
 Processor limit (in ports): 1296 MHz is standard. 1368 to 1512 MHz is overclock (OC).
 GPU limit (in ports): 520 MHz is standard; 600 MHz is overclock.
-Overclock is available only when the device is below 70 °C. If it gets hot with OC on, Omni36OS suggests returning to standard settings.
+Overclock is available only when the device is below 70 °C. If it gets hot with OC on, BonOS36 suggests returning to standard settings.
 Extra memory (zram): off by default. 256, 512, or 768 MB of compressed RAM helps heavy ports that close due to lack of memory. Takes effect immediately and on future boots; uses a little processor power.
-“Unlock overclock” changes the boot hardware file (DTB): unlocks 1368 to 1512 MHz and 600 MHz GPU. It has a lockout: a red warning with a countdown, then press A five times. Omni36OS saves a copy of the DTB before changing it. Takes effect after restarting; choose the limit in “Processor limit” and “GPU limit”.
+“Unlock overclock” changes the boot hardware file (DTB): unlocks 1368 to 1512 MHz and 600 MHz GPU. It has a lockout: a red warning with a countdown, then press A five times. BonOS36 saves a copy of the DTB before changing it. Takes effect after restarting; choose the limit in “Processor limit” and “GPU limit”.
 
 # Cards
 Everything about where games are stored: cards, flash drive, and USB port. Actions that restart or erase are at the bottom of the page.
-⟦“Game source”: ROMS (card 1), ROMS2 (card 2), or ROMS and ROMS2. After changing it, leaving the page (B or START) makes Omni36OS scan games and ports again once and updates the library and Test Ports. With both selected, games from both cards appear in one list. Without the second card (ROMS2), this option does not appear and everything comes from ROMS. Before removing card 2, use “Eject card 2”: removing it while mounted can corrupt it, and Omni36OS displays a red warning.⟧
+⟦“Game source”: ROMS (card 1), ROMS2 (card 2), or ROMS and ROMS2. After changing it, leaving the page (B or START) makes BonOS36 scan games and ports again once and updates the library and Test Ports. With both selected, games from both cards appear in one list. Without the second card (ROMS2), this option does not appear and everything comes from ROMS. Before removing card 2, use “Eject card 2”: removing it while mounted can corrupt it, and BonOS36 displays a red warning.⟧
 ⟦“Eject card 2” saves pending data and unmounts card 2 so it can be removed without shutting down; when a card is inserted but unmounted, “Mount card 2” appears. The page refreshes automatically when the card is inserted or removed. If removed without ejecting, a red warning appears (when returning from a game, if applicable): reinsert it, mount it, and use “Check and repair games”.⟧
 “Card details”⟦ (“Cards details” with two cards)⟧: shows the make, capacity, free space, and used space for the entire card, and tests reading and writing on each card; this takes up to a minute. Free space appears in the panel. Generic unbranded cards are often slow and more prone to failure: details warns when the card’s brand cannot be identified (this is not an alert).
-Omni36OS warns when a card is over 90% full or has less than 1 GB free.
-“Check and repair games” restarts the device and runs Omni36OS repair (fsck.exfat) with the card unmounted. The result then appears on this card, and the log is saved to /boot/sd2_scan.log (second card) or /boot/sd1p3_scan.log (system card only).
+BonOS36 warns when a card is over 90% full or has less than 1 GB free.
+“Check and repair games” restarts the device and runs BonOS36 repair (fsck.exfat) with the card unmounted. The result then appears on this card, and the log is saved to /boot/sd2_scan.log (second card) or /boot/sd1p3_scan.log (system card only).
 
 Flash-drive mode:
 Turn on flash-drive mode: with the data cable connected to a PC, the ⟦ROMS2 (card 2) or ⟧ROMS (card 1⟦; with two cards, choose under “Partition on PC”, which appears only when card 2 is present⟧) partition appears as a flash drive for copying ports.
 Enabling it restarts the device in flash-drive mode. Wi-Fi does not work while it is enabled because it uses the same port. If USB networking is on, it is disabled automatically.
-When the PC connects, Omni36OS closes to release the partition. During copying, the screen shows “COPYING TO CONSOLE...” or “COPYING TO PC...”. If the PC is still writing, B waits for the copy to finish. Ejecting on the PC, unplugging the cable, or pressing B (or Select + Start) returns the partition to the console and restarts it automatically in normal mode, with Wi-Fi. The mode applies only to that boot: any restart returns to normal mode.
+When the PC connects, BonOS36 closes to release the partition. During copying, the screen shows “COPYING TO CONSOLE...” or “COPYING TO PC...”. If the PC is still writing, B waits for the copy to finish. Ejecting on the PC, unplugging the cable, or pressing B (or Select + Start) returns the partition to the console and restarts it automatically in normal mode, with Wi-Fi. The mode applies only to that boot: any restart returns to normal mode.
 “Restore boot” restores the original boot file if something goes wrong.
 “Clean Mac junk” deletes ._ and .DS_Store files created by macOS when copying. They appear as phantom ports in the library. The scan takes up to a minute.
 “Mount flash drive” mounts a flash drive connected to OTG at /mnt/usbdrive (FAT, exFAT, or NTFS). Once mounted, the same button becomes “Unmount flash drive”: use it before removal. With this option selected, the left panel shows whether the flash drive was detected, what it is, and whether it is mounted.
 
 # Tools
 “Files”: browses the card (/roms⟦, /roms2⟧) and flash drive. A opens a folder (or an image full-screen: left/right moves to the next one, A shows or hides the name, B goes back); B goes up one level; X opens item options (copy, move, rename, delete); START opens folder options (paste here, new folder). Music, videos, and text open directly in the appropriate Apps app. To copy: X > Copy on the item, go to the destination folder, then START > Paste here. Deletion requires confirmation, with Cancel selected by default.
-“PortMaster” opens full-screen; Omni36OS returns when it closes. To copy, move, rename, or delete, use “Files” here in Omni36OS.
+“PortMaster” opens full-screen; BonOS36 returns when it closes. To copy, move, rename, or delete, use “Files” here in BonOS36.
 Other system tools are in the cards: Test controller (Controls), Change password (General > Security), Wi-Fi and USB cable network (Network), flash drive (Cards), Battery calibration (Display & Sound), Unlock overclock (Performance). Anything that changes boot opens a red warning with a countdown; Cancel is selected from the start.
 
 # Test Ports (under Tools)
 Shows ports from the folders selected in Cards > Game source.
-Choose a port and press A: Omni36OS closes, the port launches as it does from the library, and is ended automatically after 15 seconds. Omni36OS returns with the result.
+Choose a port and press A: BonOS36 closes, the port launches as it does from the library, and is ended automatically after 15 seconds. BonOS36 returns with the result.
 Passed: the port stayed open for 15 seconds.
 Failed: the port closed earlier. The report is saved in logs/teste de ports/teste_<port name>.txt on card 1 (read it in Notes > Logs), with the port output, logs from its folder, kernel messages, and system state.
 The list shows each port’s latest result, and failures become alerts on the card.
@@ -572,14 +576,14 @@ The list shows each port’s latest result, and failures become alerts on the ca
 The test also ends processes a port leaves running separately (such as Cuphead), so the game is not left running underneath the menu.
 “Clear failure warnings” removes the card alert after you have seen the failures. The result stays in the list until the port is tested again; if the new test fails, the warning returns.
 Ports with their own menus (such as Daytona USA and NFSU1) pass when the menu opens: the test does not press buttons.
-When a port fails, Omni36OS reads the report and shows the likely cause (Windows script, file without permission, out of memory, PortMaster runtime, library, glibc, game files, exFAT card, crash). If a safe fix is available, “Fix and test again” appears: it fixes the issue (permissions, script format, or extra memory) and tests again. If it still fails, the fix is undone. The diagnosis is also included in the report.
+When a port fails, BonOS36 reads the report and shows the likely cause (Windows script, file without permission, out of memory, PortMaster runtime, library, glibc, game files, exFAT card, crash). If a safe fix is available, “Fix and test again” appears: it fixes the issue (permissions, script format, or extra memory) and tests again. If it still fails, the fix is undone. The diagnosis is also included in the report.
 
 # General
-What belongs to you and Omni36OS, like the iPhone Settings app, in this order:
+What belongs to you and BonOS36, like the iPhone Settings app, in this order:
 “Player name”: appears in the menu greeting.
 “Security”: passwords and lock (see below).
 “Backup”: exports and imports settings (see Backup below).
-“Check for update” (requires Wi-Fi): checks GitHub for a new version. Before installing, Omni36OS downloads and verifies everything; the current version is kept. If the new version does not reach the menu after 3 attempts, the previous version is restored automatically and a warning explains why. “Revert to previous version” appears after an update and reverts on request. Keep the charger connected during the update.
+“Check for update” (requires Wi-Fi): checks GitHub for a new version. Before installing, BonOS36 downloads and verifies everything; the current version is kept. If the new version does not reach the menu after 3 attempts, the previous version is restored automatically and a warning explains why. “Revert to previous version” appears after an update and reverts on request. Keep the charger connected during the update.
 “Check Everything”: shows only items needing attention across all cards (display and sound, battery, performance, cards, and services), with each line showing its source card. If there are no alerts, “All clear” appears. Details are on each card.
 “About”: this manual, care guide, release notes for each version, and credits (including projects used as a base).
 “Reset system”: returns to the first-boot state. Clears the player name, password lock, and theme; disables extra memory (zram); and restores the processor (Balanced, 1296 MHz), GPU (520 MHz), and shortcuts to defaults; then asks for the name again. Ports, games, tests, and system and Samba passwords are kept.
@@ -592,10 +596,10 @@ All password settings are here. B returns to General.
 
 # Backup
 General > Backup > Export or Import.
-The backup is a system snapshot: Omni36OS version, all settings (shortcuts, Performance, overclock, zram, display, gamma, sound, brightness, button swap, music), Wi-Fi networks, console name, and SSH keys. Games, ports, and saves are excluded (they are on the cards).
+The backup is a system snapshot: BonOS36 version, all settings (shortcuts, Performance, overclock, zram, display, gamma, sound, brightness, button swap, music), Wi-Fi networks, console name, and SSH keys. Games, ports, and saves are excluded (they are on the cards).
 Export asks where to save: system card (/roms/backup/omni36os), ⟦second card (/roms2/backup/omni36os), or ⟧flash drive (/mnt/usbdrive/backup/omni36os). Only locations currently available on the console appear, and the last selected location is selected. The full path appears when finished.
 Import opens the backup folder; navigate through folders with A (“..” goes back). Each file shows which module it belongs to, and only a backup for the correct module can be imported.
-Import restores the console exactly to the backup point: anything changed or added afterward is undone, including the version. At the end, Omni36OS asks you to restart. Before importing, it saves the current state as “...-antes-de-importar.tar.gz”.
+Import restores the console exactly to the backup point: anything changed or added afterward is undone, including the version. At the end, BonOS36 asks you to restart. Before importing, it saves the current state as “...-antes-de-importar.tar.gz”.
 Settings only: saves, states, cores, shaders, themes, and databases are excluded."""
 
 CUIDADOS_EN = """# Before anything else
@@ -612,16 +616,16 @@ The device restarts and spends a few minutes checking. Do not turn it off or rem
 Repair deletes corrupted entries: if the card already had errors, a damaged file may disappear. Keep a backup.
 
 # Restore and update
-Before updating Omni36OS, copy the card’s BOOT partition to a PC and check Display & Sound > “Screen details” to see which model to choose.
+Before updating BonOS36, copy the card’s BOOT partition to a PC and check Display & Sound > “Screen details” to see which model to choose.
 
 # First boot
-The first time it starts, Omni36OS detects the screen automatically: if “Can you see this screen?” appears, press any button. If the screen stays black, do not turn it off: it tests the next screen and restarts automatically (each attempt takes less than a minute). If none is confirmed, everything is restored to how it was.
+The first time it starts, BonOS36 detects the screen automatically: if “Can you see this screen?” appears, press any button. If the screen stays black, do not turn it off: it tests the next screen and restarts automatically (each attempt takes less than a minute). If none is confirmed, everything is restored to how it was.
 To run this again later, create the file omni36os-tela/testar on the card’s BOOT partition using a PC.
 
 # Overclock
 Overclocking means using the chip above the level guaranteed by the manufacturer. It can cause crashes and, over time, increased wear.
-The Omni36OS kernel protects the device: it throttles at 70 °C, limits performance at 85 °C, and shuts down at 115 °C. Even so, if it freezes or games close by themselves, return to 1296 MHz (CPU) and 520 MHz (GPU).
-Omni36OS does not enable overclock when the device is above 70 °C.
+The BonOS36 kernel protects the device: it throttles at 70 °C, limits performance at 85 °C, and shuts down at 115 °C. Even so, if it freezes or games close by themselves, return to 1296 MHz (CPU) and 520 MHz (GPU).
+BonOS36 does not enable overclock when the device is above 70 °C.
 
 # Battery and heat
 Avoid overclocking when the battery is low or the device is hot.
@@ -636,14 +640,18 @@ Do not press buttons during the test: the port receives the inputs.
 If the port freezes the screen, hold the power button to restart; in this case, no result is saved.
 
 # Backup and import
-Import also restores the Omni36OS version from the backup. Afterward, “Check for update” can install the newer version again if you want.
+Import also restores the BonOS36 version from the backup. Afterward, “Check for update” can install the newer version again if you want.
 Keep copies of backups outside the console (on a PC, using the flash drive).
 
 # When shutting down
-Shut down through the Power menu (power button); never hold the power button. Through the menu, Omni36OS saves everything and unmounts boot before shutting down.
+Shut down through the Power menu (power button); never hold the power button. Through the menu, BonOS36 saves everything and unmounts boot before shutting down.
 To close a frozen port, use SELECT + START (hold for 1 s) before considering a forced shutdown."""
 
-CREDITOS_EN = """# Omni36OS
+CREDITOS_EN = """# BonOS36
+henribon's personal project: a fork of Omni36OS with the Bonbloop look and every ArkOS emulator next to the ports. GNU GPL v3.0 license. github.com/henribon/bonos36
+Pixelify Sans font, OFL license: github.com/eifetx/Pixelify-Sans
+
+# Omni36OS (original project)
 Ports-only system for the R36S, created by mpjsilva, with help from Claude (Anthropic) during development. GNU GPL v3.0 license. github.com/mpjsilva/omni36os
 
 # Special thanks

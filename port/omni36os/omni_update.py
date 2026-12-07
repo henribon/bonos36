@@ -20,7 +20,7 @@ import time
 import urllib.request
 import omni_i18n
 
-REPO = "mpjsilva/omni36os"
+REPO = "henribon/bonos36"   # BonOS36: as atualizações vêm do fork, nunca do Omni36OS original
 TAG = re.compile(r"^omni-v(\d+)\.(\d+)\.(\d+)$")
 OMNI = os.path.dirname(os.path.abspath(__file__))
 NEW, PREV = OMNI + ".new", OMNI + ".prev"

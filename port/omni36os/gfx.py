@@ -79,7 +79,7 @@ TTF_Init = _f(ttf, "TTF_Init", C.c_int)
 TTF_OpenFont = _f(ttf, "TTF_OpenFont", P, C.c_char_p, C.c_int)
 TTF_RenderUTF8_Blended = _f(ttf, "TTF_RenderUTF8_Blended", P, P, C.c_char_p, Color)
 TTF_SizeUTF8 = _f(ttf, "TTF_SizeUTF8", C.c_int, P, C.c_char_p, C.POINTER(C.c_int), C.POINTER(C.c_int))
-IMG_Load = _f(img, "IMG_Load", P, C.c_char_p)
+IMG_Load =_f(img, "IMG_Load", P, C.c_char_p)
 IMG_SavePNG = _f(img, "IMG_SavePNG", C.c_int, P, C.c_char_p)
 SDL_CreateRGBSurfaceWithFormatFrom = _f(sdl, "SDL_CreateRGBSurfaceWithFormatFrom", P, P, C.c_int, C.c_int,
                                         C.c_int, C.c_int, C.c_uint32)
@@ -95,6 +95,13 @@ TEXTUREACCESS_STREAMING = 1
 
 W, H = 640, 480
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+# BonOS36: estilo Bonbloop (pixel). Cantos retos, sem halos nem manchas de luz, e a fonte
+# Pixelify Sans. BON_ESTILO=classico volta ao desenho original do Omni36OS.
+PIXEL = os.environ.get("BON_ESTILO", "pixel") != "classico"
+PIXEL_FONT = os.path.join(HERE, "assets", "fonts", "PixelifySans-%s.ttf")
+PIXEL_SCALE = 1.0
+PIXEL_MIN = 10
 
 
 def mix(a, b, t):
@@ -169,6 +176,8 @@ class Gfx:
     @staticmethod
     def outline(x, y, w, h, r):
         """Contorno do retângulo arredondado: (ponto, normal) em sentido horário."""
+        if PIXEL and not (abs(w - h) < 1 and r >= min(w, h) / 2 - 1):
+            r = 0.5               # estilo pixel: só os círculos continuam redondos
         r = max(0.5, min(r, w / 2, h / 2))
         seg = max(3, min(7, int(r / 3.5)))
         pts = []
@@ -208,6 +217,8 @@ class Gfx:
 
     def glow(self, x, y, w, h, r, c, spread):
         """Halo em volta do retângulo: some do alfa de c até 0 em `spread` px."""
+        if PIXEL:
+            return
         self.cached(self.q("g", x, y, w, h, r, c, spread), lambda: self._glow(x, y, w, h, r, c, spread))
 
     def _glow(self, x, y, w, h, r, c, spread):
@@ -269,7 +280,7 @@ class Gfx:
 
     def blob(self, cx, cy, rad, c):
         """Mancha de luz: centro com alfa de c, some até a borda."""
-        if not self.blob_tex:
+        if PIXEL or not self.blob_tex:
             return
         SDL_SetTextureColorMod(self.blob_tex, int(c[0]), int(c[1]), int(c[2]))
         SDL_SetTextureAlphaMod(self.blob_tex, int(c[3]))
@@ -312,8 +323,16 @@ class Gfx:
     def font(self, weight, size):
         key = (weight, size)
         if key not in self.fonts:
-            path = os.path.join(HERE, "assets", "fonts", f"Poppins-{weight}.ttf")
-            self.fonts[key] = TTF_OpenFont(path.encode(), size)
+            if PIXEL:
+                # BonOS36: a Pixelify Sans do Bonbloop. Bold e ExtraBold usam a de 700; o resto, a de
+                # 400. A grade da fonte é 1/10 do tamanho: 10, 20 e 30 px caem exatos. O hinting fica
+                # no normal: o mono deforma o "a" nos tamanhos de permeio.
+                px = max(PIXEL_MIN, round(size * PIXEL_SCALE))
+                bold = weight in ("Bold", "ExtraBold")
+                self.fonts[key] = TTF_OpenFont((PIXEL_FONT % ("Bold" if bold else "Regular")).encode(), px)
+            else:
+                path = os.path.join(HERE, "assets", "fonts", f"Poppins-{weight}.ttf")
+                self.fonts[key] = TTF_OpenFont(path.encode(), size)
         return self.fonts[key]
 
     def _text_tex(self, font, text):
@@ -354,6 +373,8 @@ class Gfx:
             x -= w
         if valign == "m":
             y -= h / 2
+        if PIXEL:                 # fonte pixel: sempre no pixel inteiro
+            x, y = round(x), round(y)
         SDL_SetTextureColorMod(tex, int(c[0]), int(c[1]), int(c[2]))
         SDL_SetTextureAlphaMod(tex, int(max(0, min(255, c[3]))))
         SDL_RenderCopyF(self.r, tex, None, C.byref(FRect(x, y, w, h)))

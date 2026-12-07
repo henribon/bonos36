@@ -1,3 +1,54 @@
+<h1 align="center">BonOS36</h1>
+
+<p align="center">
+  <b>Ports e todos os emuladores do R36S num launcher só</b>, com o visual pixel do Bonbloop.<br>
+  Fork pessoal do <a href="https://github.com/mpjsilva/omni36os">Omni36OS</a>, de mpjsilva.
+</p>
+
+<p align="center">
+  <img src="docs/prints-bonos36/01-inicio.png" width="640" alt="Tela inicial do BonOS36">
+</p>
+
+## O que muda em relação ao Omni36OS
+
+| | Omni36OS | BonOS36 |
+|---|---|---|
+| **Visual** | Cards arredondados, degradês e brilhos, fonte Poppins | Estilo do Bonbloop: fundo preto, lilás, cantos retos, linhas finas, o escolhido invertido e a fonte pixel Pixelify Sans |
+| **Jogos** | Só ports | Ports e **todos os emuladores** do `es_systems.cfg`, uma lista por sistema (L1/R1 trocam) |
+| **Como roda** | Sistema próprio (imagem inteira) | Também como **port do ArkOS**: nada é apagado, e o EmulationStation fica por baixo |
+| **Sair** | Botão de power | START > Voltar ao EmulationStation |
+| **Limpeza do sistema** | Remove o que um sistema só de ports não usa | Desligada: os emuladores ficam |
+| **Atualização** | GitHub do Omni36OS | GitHub do BonOS36 (`henribon/bonos36`) |
+
+Cada jogo de emulador abre com o mesmo comando, emulador e core que o EmulationStation usaria. A
+capa e a descrição vêm do `gamelist.xml` do ES. Use o Scraper do ES para baixá-las.
+
+| | | |
+|:-:|:-:|:-:|
+| <img src="docs/prints-bonos36/00-abertura.png" width="260"><br>Abertura | <img src="docs/prints-bonos36/02-jogos.png" width="260"><br>Jogos: Ports | <img src="docs/prints-bonos36/03-super-nintendo.png" width="260"><br>Jogos: Super Nintendo |
+| <img src="docs/prints-bonos36/04-tela-e-som.png" width="260"><br>Tela e som | <img src="docs/prints-bonos36/05-menu.png" width="260"><br>Menu (START) | |
+
+## Instalar no R36S com ArkOS
+
+1. Desligue o console, tire o microSD e ponha no PC. A partição **EASYROMS** aparece como um disco.
+2. No PC, na pasta deste repositório:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\instalar-no-cartao.ps1
+   ```
+   O script copia `BonOS36.sh` e a pasta `bonos36` para `EASYROMS\ports`. Só a pasta `bonos36` é trocada.
+3. Ejete o cartão com segurança, ponha no R36S e abra **Ports > BonOS36** no EmulationStation.
+
+Para atualizar, rode o mesmo script de novo. Para tirar, apague `ports\BonOS36.sh` e `ports\bonos36`.
+Se o BonOS36 cair 3 vezes seguidas, o console volta sozinho ao EmulationStation. O registro fica em
+`EASYROMS\logs\bonos36.log`.
+
+**No PC (simulador):** `cd port/omni36os && OMNI_FAKE=1 OMNI_WINDOWED=1 python3 omni_ui.py`.
+`BON_ESTILO=classico` volta ao visual original do Omni36OS.
+
+---
+
+> O texto abaixo é o README original do Omni36OS, mantido como referência.
+
 <p align="center">
   <img src="icon-simbolo.png" width="120" alt="Omni36OS">
 </p>

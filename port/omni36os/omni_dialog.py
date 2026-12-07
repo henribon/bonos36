@@ -1,4 +1,4 @@
-"""Janelas do Omni36OS para os scripts do Omni36OS: substitui dialog, msgbox e osk.
+"""Janelas do BonOS36 para os scripts do BonOS36: substitui dialog, msgbox e osk.
 
 Os scripts de /opt/system chamam `dialog --menu ...`, `msgbox "..."` e
 `osk "..."`. O run_tool.sh monta este programa por cima deles só dentro do
@@ -97,7 +97,7 @@ def clean(text):
 
 
 class Win:
-    """A janela: mesmo fundo, fontes e tema do Omni36OS."""
+    """A janela: mesmo fundo, fontes e tema do BonOS36."""
 
     def __init__(self):
         sys.path.insert(0, HERE)
@@ -116,7 +116,7 @@ class Win:
         self.INK = hx(t["INK"])[:3]
         self.PANEL1, self.PANEL2 = hx(t["MODAL_A"]), hx(t["MODAL_B"])
         self.A1, self.A2 = hx("60a5fa"), hx("a78bfa")
-        self.g = gfx.Gfx("Omni36OS")
+        self.g = gfx.Gfx("BonOS36")
         self.swap = False
         self.held = {}
 
@@ -172,7 +172,7 @@ class Win:
         g.clear()
         g.vgradient(self.BG1, self.BG2)
         g.image("logo-64", 22, 16, 26, smooth=True)
-        g.text("Bold", 16, "Omni36OS", 56, 18, self.TEXT)
+        g.text("Bold", 16, "BonOS36", 56, 18, self.TEXT)
         if backtitle:
             bt = clean(backtitle).strip()
             while g.measure("Regular", 11, bt)[0] > W - 200 and len(bt) > 8:

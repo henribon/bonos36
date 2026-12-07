@@ -18,14 +18,15 @@ ES_SYSTEMS = omni.ES_SYSTEMS
 ES_SETTINGS = f"{omni.HOME}/.emulationstation/es_settings.cfg"
 CACHE = f"{omni.HOME}/.config/omni36os/jogos.json"
 LAST = f"{omni.HOME}/.config/omni36os/ultimo_port"
-CACHE_VER = 3              # 3: só ports (antes lia todos os sistemas do ES)
-# O Omni36OS é só de ports: a biblioteca lê apenas /roms/ports e /roms2/ports (Origem dos jogos).
-# Pastas de emuladores que sobraram no cartão não são varridas nem listadas.
-ONLY = "ports"
+CACHE_VER = 4              # 4: BonOS36 lê de novo todos os sistemas do ES (o 3 era só ports)
+# BonOS36: a biblioteca tem os ports e todos os emuladores do es_systems.cfg (o Omni36OS lia só os
+# ports). Cada sistema abre com o mesmo comando, emulador e core que o EmulationStation usaria.
+ONLY = None                # None: todos os sistemas; "ports" volta ao modo só de ports
+SKIP = {"retropie", "tools", "options", "settings", "bios", "themes", "backup"}   # não são jogos
 PORTS_DEFAULT = {"name": "ports", "fullname": "Ports", "ext": ".sh .SH",
                  "command": "sudo perfmax %GOVERNOR% %ROM%; nice -n -19 %ROM%; sudo perfnorm"}
 # pastas e arquivos que moram nas pastas de jogos e não são jogos
-NOT_GAMES = {"gamelist.xml", "gamelist.xml.old", "neogeo.zip", "systeminfo.txt", "readme.txt", "_info.txt"}
+NOT_GAMES = {"bonos36.sh", "gamelist.xml", "gamelist.xml.old", "neogeo.zip", "systeminfo.txt", "readme.txt", "_info.txt"}
 MEDIA_DIRS = {"images", "videos", "media", "manuals", "snap", "snaps", "boxart", "box2d", "wheel",
               "marquees", "screenshots", "titles", "thumbnails", "downloaded_images", "downloaded_videos"}
 COVER_KEYS = ("thumbnail", "image", "marquee")
@@ -48,7 +49,15 @@ def systems():
     root = _xml(ES_SYSTEMS)
     out = []
     found = [s for s in (root.findall("system") if root is not None else [])
-             if (s.findtext("name") or "").strip().lower() == ONLY]
+             if (s.findtext("name") or "").strip().lower() == ONLY
+             or (ONLY is None and (s.findtext("name") or "").strip().lower() not in SKIP)]
+    if not any((s.findtext("name") or "").strip().lower() == "ports" for s in found):
+        # sem a entrada dos ports no es_systems: a padrão, ao lado dos emuladores
+        s = ET.Element("system")
+        for k, v in PORTS_DEFAULT.items():
+            ET.SubElement(s, "extension" if k == "ext" else k).text = v
+        ET.SubElement(s, "path").text = "/roms/ports"
+        found.append(s)
     if not found:                 # sem o es_systems do dArkOSen: a entrada padrão dos ports
         s = ET.Element("system")
         for k, v in PORTS_DEFAULT.items():
