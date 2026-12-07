@@ -1,4 +1,4 @@
-# BonOS36: instala (ou atualiza) o BonOS36 como port do ArkOS no cartão microSD do R36S.
+﻿# BonOS36: instala (ou atualiza) o BonOS36 como port do ArkOS no cartão microSD do R36S.
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\instalar-no-cartao.ps1            # acha o EASYROMS
 #   powershell -ExecutionPolicy Bypass -File scripts\instalar-no-cartao.ps1 -Drive E   # ou diga a letra
